@@ -1,0 +1,106 @@
+name: Update data.yml
+
+# Regenerates data.yml (projects, repositories, latest releases and logos)
+# from the Eclipse SDV projects API and GitHub, and opens a pull request
+# with the result in a new branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Branch to open the pull request against"
+        required: false
+        default: "main"
+        type: string
+      draft:
+        description: "Open the pull request as a draft"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests pyyaml
+
+      - name: Generate data.yml (with repositories and releases)
+        env:
+          # Authenticated requests: 1,000 GitHub API requests per hour instead of 60.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          python ./tools/generate_data_static.py --output data.yml -v 2>&1 | tee generate.log
+
+      - name: Check that the data is complete
+        id: check
+        run: |
+          if grep -qi "rate limit" generate.log; then
+            echo "::error::GitHub API rate limit reached - data.yml would be incomplete (missing repositories/releases). Run the workflow again later."
+            exit 1
+          fi
+          projects=$(grep -c "^    - name:" data.yml || true)
+          releases=$(grep -c "tag_name:" data.yml || true)
+          unmapped=$(sed -n '/^- name: Unmapped/,$p' data.yml | grep "^    - name:" | sed 's/^    - name: //' | tr -d "'" | paste -sd ',' - | sed 's/,/, /g')
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+          echo "releases=$releases" >> "$GITHUB_OUTPUT"
+          echo "unmapped=${unmapped:-none}" >> "$GITHUB_OUTPUT"
+          echo "branch=data-update/$(date -u +%Y-%m-%d)-run${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "Projects: $projects, releases: $releases, unmapped: ${unmapped:-none}"
+          rm generate.log
+
+      - name: Create pull request
+        id: pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          # Pull requests opened with the built-in GITHUB_TOKEN do not start
+          # other workflows (Build, PR Preview). Set the optional secret
+          # DATA_UPDATE_TOKEN (a token with contents and pull-requests write
+          # access) to have them run on the pull request automatically.
+          token: ${{ secrets.DATA_UPDATE_TOKEN || secrets.GITHUB_TOKEN }}
+          base: ${{ inputs.base }}
+          branch: ${{ steps.check.outputs.branch }}
+          add-paths: |
+            data.yml
+            logos/**
+          commit-message: "chore: update data.yml from Eclipse SDV projects API"
+          title: "chore: update data.yml (${{ steps.check.outputs.branch }})"
+          draft: ${{ inputs.draft }}
+          delete-branch: true
+          body: |
+            Regenerated `data.yml` with `tools/generate_data_static.py`, including GitHub repositories and latest releases, and any new or changed logos.
+
+            | | |
+            |---|---|
+            | Project entries | ${{ steps.check.outputs.projects }} |
+            | Releases found | ${{ steps.check.outputs.releases }} |
+            | Unmapped projects | ${{ steps.check.outputs.unmapped }} |
+
+            Unmapped projects are not listed in `static_categories.yml`; add them there and run this workflow again to place them in a category.
+
+            Started manually by @${{ github.actor }} ([workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})).
+
+      - name: Summary
+        run: |
+          if [ -n "${{ steps.pr.outputs.pull-request-url }}" ]; then
+            echo "Pull request: ${{ steps.pr.outputs.pull-request-url }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "data.yml and logos are unchanged - no pull request created." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

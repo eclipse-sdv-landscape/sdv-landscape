@@ -29,11 +29,11 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-autowrx
       additional_repos:
-      - repo_url: https://github.com/eclipse-autowrx/instance-setup
       - repo_url: https://github.com/eclipse-autowrx/autowrx
+      - repo_url: https://github.com/eclipse-autowrx/epam-service-connector
+      - repo_url: https://github.com/eclipse-autowrx/instance-setup
       - repo_url: https://github.com/eclipse-autowrx/dreamKIT
       - repo_url: https://github.com/eclipse-autowrx/sdv-runtime
-      - repo_url: https://github.com/eclipse-autowrx/epam-service-connector
       - repo_url: https://github.com/eclipse-autowrx/.github
       - repo_url: https://github.com/eclipse-autowrx/sdv-blueprints
       - repo_url: https://github.com/eclipse-autowrx/.eclipsefdn
@@ -50,14 +50,16 @@ categories:
       - repo_url: https://github.com/eclipse-autowrx/instance-overlay
       - repo_url: https://github.com/eclipse-autowrx/ui-automation-test
       repositories:
-      - url: https://github.com/eclipse-autowrx/instance-setup
-        latest_release: null
       - url: https://github.com/eclipse-autowrx/autowrx
         latest_release:
-          tag_name: v2026.10.09
-          name: Release v2026.10.09
-          url: https://github.com/eclipse-autowrx/autowrx/releases/tag/v2026.10.09
-          published_at: '2026-10-09T08:23:55Z'
+          tag_name: v2026.11.30
+          name: Release v2026.11.30
+          url: https://github.com/eclipse-autowrx/autowrx/releases/tag/v2026.11.30
+          published_at: '2026-11-30T02:56:50Z'
+      - url: https://github.com/eclipse-autowrx/epam-service-connector
+        latest_release: null
+      - url: https://github.com/eclipse-autowrx/instance-setup
+        latest_release: null
       - url: https://github.com/eclipse-autowrx/dreamKIT
         latest_release:
           tag_name: v1.1.0-rc1
@@ -70,8 +72,6 @@ categories:
           name: V2.0.0 Support python multiple files
           url: https://github.com/eclipse-autowrx/sdv-runtime/releases/tag/v2.0.0
           published_at: '2025-09-05T04:03:52Z'
-      - url: https://github.com/eclipse-autowrx/epam-service-connector
-        latest_release: null
       - url: https://github.com/eclipse-autowrx/.github
         latest_release: null
       - url: https://github.com/eclipse-autowrx/sdv-blueprints
@@ -152,14 +152,20 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-hephaestus
       additional_repos:
-      - repo_url: https://github.com/eclipse-hephaestus/opensovd-core
       - repo_url: https://github.com/eclipse-hephaestus/.eclipsefdn
+      - repo_url: https://github.com/eclipse-hephaestus/opensovd-core
+      - repo_url: https://github.com/eclipse-hephaestus/autoapiframework
+      - repo_url: https://github.com/eclipse-hephaestus/rules_bdeg
       - repo_url: https://github.com/eclipse-hephaestus/.github
       - repo_url: https://github.com/eclipse-hephaestus/hephaestus
       repositories:
+      - url: https://github.com/eclipse-hephaestus/.eclipsefdn
+        latest_release: null
       - url: https://github.com/eclipse-hephaestus/opensovd-core
         latest_release: null
-      - url: https://github.com/eclipse-hephaestus/.eclipsefdn
+      - url: https://github.com/eclipse-hephaestus/autoapiframework
+        latest_release: null
+      - url: https://github.com/eclipse-hephaestus/rules_bdeg
         latest_release: null
       - url: https://github.com/eclipse-hephaestus/.github
         latest_release: null
@@ -176,28 +182,28 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-velocitas
       additional_repos:
+      - repo_url: https://github.com/eclipse-velocitas/vehicle-app-python-sdk
+      - repo_url: https://github.com/eclipse-velocitas/devenv-runtimes
+      - repo_url: https://github.com/eclipse-velocitas/license-check
+      - repo_url: https://github.com/eclipse-velocitas/devcontainer-base-images
+      - repo_url: https://github.com/eclipse-velocitas/cli
       - repo_url: https://github.com/eclipse-velocitas/vehicle-model-generator
       - repo_url: https://github.com/eclipse-velocitas/vehicle-app-java-sdk
       - repo_url: https://github.com/eclipse-velocitas/vehicle-app-cpp-template
-      - repo_url: https://github.com/eclipse-velocitas/devcontainer-base-images
       - repo_url: https://github.com/eclipse-velocitas/release-documentation-action
       - repo_url: https://github.com/eclipse-velocitas/vehicle-app-cpp-sdk
-      - repo_url: https://github.com/eclipse-velocitas/cli
       - repo_url: https://github.com/eclipse-velocitas/velocitas-project-generator-npm
       - repo_url: https://github.com/eclipse-velocitas/vehicle-app-template
       - repo_url: https://github.com/eclipse-velocitas/pkg-velocitas-main
       - repo_url: https://github.com/eclipse-velocitas/vehicle-app-python-template
-      - repo_url: https://github.com/eclipse-velocitas/vehicle-app-python-sdk
       - repo_url: https://github.com/eclipse-velocitas/.eclipsefdn
       - repo_url: https://github.com/eclipse-velocitas/velocitas-lib
       - repo_url: https://github.com/eclipse-velocitas/devenv-github-workflows
       - repo_url: https://github.com/eclipse-velocitas/devenv-devcontainer-setup
-      - repo_url: https://github.com/eclipse-velocitas/license-check
       - repo_url: https://github.com/eclipse-velocitas/vehicle-app-rust-sdk
       - repo_url: https://github.com/eclipse-velocitas/velocitas-docs
       - repo_url: https://github.com/eclipse-velocitas/vehicle-app-kotlin-template
       - repo_url: https://github.com/eclipse-velocitas/.github
-      - repo_url: https://github.com/eclipse-velocitas/devenv-runtimes
       - repo_url: https://github.com/eclipse-velocitas/pkg-velocitas-uprotocol
       - repo_url: https://github.com/eclipse-velocitas/vehicle-model-cpp
       - repo_url: https://github.com/eclipse-velocitas/devenv-github-templates
@@ -206,12 +212,42 @@ categories:
       - repo_url: https://github.com/eclipse-velocitas/devenv-runtime-local
       - repo_url: https://github.com/eclipse-velocitas/devenv-github-integration
       repositories:
+      - url: https://github.com/eclipse-velocitas/vehicle-app-python-sdk
+        latest_release:
+          tag_name: 0.16.0-pre
+          name: 0.16.0-pre
+          url: https://github.com/eclipse-velocitas/vehicle-app-python-sdk/releases/tag/0.16.0-pre
+          published_at: '2026-11-27T19:09:20Z'
+      - url: https://github.com/eclipse-velocitas/devenv-runtimes
+        latest_release:
+          tag_name: v4.1.0
+          name: v4.1.0
+          url: https://github.com/eclipse-velocitas/devenv-runtimes/releases/tag/v4.1.0
+          published_at: '2024-11-27T12:20:43Z'
+      - url: https://github.com/eclipse-velocitas/license-check
+        latest_release:
+          tag_name: v1.3.1
+          name: v1.3.1
+          url: https://github.com/eclipse-velocitas/license-check/releases/tag/v1.3.1
+          published_at: '2026-11-30T08:55:04Z'
+      - url: https://github.com/eclipse-velocitas/devcontainer-base-images
+        latest_release:
+          tag_name: v0.4.1
+          name: v0.4.1
+          url: https://github.com/eclipse-velocitas/devcontainer-base-images/releases/tag/v0.4.1
+          published_at: '2025-12-16T09:43:21Z'
+      - url: https://github.com/eclipse-velocitas/cli
+        latest_release:
+          tag_name: v0.13.2
+          name: v0.13.2
+          url: https://github.com/eclipse-velocitas/cli/releases/tag/v0.13.2
+          published_at: '2025-04-11T10:56:24Z'
       - url: https://github.com/eclipse-velocitas/vehicle-model-generator
         latest_release:
-          tag_name: v0.8.0
-          name: v0.8.0
-          url: https://github.com/eclipse-velocitas/vehicle-model-generator/releases/tag/v0.8.0
-          published_at: '2025-05-12T05:51:03Z'
+          tag_name: v0.9.0
+          name: v0.9.0
+          url: https://github.com/eclipse-velocitas/vehicle-model-generator/releases/tag/v0.9.0
+          published_at: '2026-10-16T11:15:13Z'
       - url: https://github.com/eclipse-velocitas/vehicle-app-java-sdk
         latest_release:
           tag_name: release/v0.1.3
@@ -224,12 +260,6 @@ categories:
           name: v0.1.1
           url: https://github.com/eclipse-velocitas/vehicle-app-cpp-template/releases/tag/v0.1.1
           published_at: '2023-06-26T09:02:07Z'
-      - url: https://github.com/eclipse-velocitas/devcontainer-base-images
-        latest_release:
-          tag_name: v0.4.1
-          name: v0.4.1
-          url: https://github.com/eclipse-velocitas/devcontainer-base-images/releases/tag/v0.4.1
-          published_at: '2025-12-16T09:43:21Z'
       - url: https://github.com/eclipse-velocitas/release-documentation-action
         latest_release:
           tag_name: v1
@@ -242,12 +272,6 @@ categories:
           name: v0.7.1
           url: https://github.com/eclipse-velocitas/vehicle-app-cpp-sdk/releases/tag/v0.7.1
           published_at: '2025-12-15T16:04:55Z'
-      - url: https://github.com/eclipse-velocitas/cli
-        latest_release:
-          tag_name: v0.13.2
-          name: v0.13.2
-          url: https://github.com/eclipse-velocitas/cli/releases/tag/v0.13.2
-          published_at: '2025-04-11T10:56:24Z'
       - url: https://github.com/eclipse-velocitas/velocitas-project-generator-npm
         latest_release: null
       - url: https://github.com/eclipse-velocitas/vehicle-app-template
@@ -264,12 +288,6 @@ categories:
           name: v0.1.2
           url: https://github.com/eclipse-velocitas/vehicle-app-python-template/releases/tag/v0.1.2
           published_at: '2024-03-20T12:15:11Z'
-      - url: https://github.com/eclipse-velocitas/vehicle-app-python-sdk
-        latest_release:
-          tag_name: v0.15.7
-          name: v0.15.7
-          url: https://github.com/eclipse-velocitas/vehicle-app-python-sdk/releases/tag/v0.15.7
-          published_at: '2025-07-03T11:56:27Z'
       - url: https://github.com/eclipse-velocitas/.eclipsefdn
         latest_release: null
       - url: https://github.com/eclipse-velocitas/velocitas-lib
@@ -290,12 +308,6 @@ categories:
           name: v3.0.0
           url: https://github.com/eclipse-velocitas/devenv-devcontainer-setup/releases/tag/v3.0.0
           published_at: '2025-05-14T08:01:31Z'
-      - url: https://github.com/eclipse-velocitas/license-check
-        latest_release:
-          tag_name: v1.3.0
-          name: v1.3.0
-          url: https://github.com/eclipse-velocitas/license-check/releases/tag/v1.3.0
-          published_at: '2025-05-09T07:17:04Z'
       - url: https://github.com/eclipse-velocitas/vehicle-app-rust-sdk
         latest_release: null
       - url: https://github.com/eclipse-velocitas/velocitas-docs
@@ -308,12 +320,6 @@ categories:
           published_at: '2024-09-27T12:58:35Z'
       - url: https://github.com/eclipse-velocitas/.github
         latest_release: null
-      - url: https://github.com/eclipse-velocitas/devenv-runtimes
-        latest_release:
-          tag_name: v4.1.0
-          name: v4.1.0
-          url: https://github.com/eclipse-velocitas/devenv-runtimes/releases/tag/v4.1.0
-          published_at: '2024-11-27T12:20:43Z'
       - url: https://github.com/eclipse-velocitas/pkg-velocitas-uprotocol
         latest_release:
           tag_name: v0.0.1
@@ -368,9 +374,9 @@ categories:
       repositories:
       - url: https://github.com/eclipse-openxilenv/openxilenv
         latest_release:
-          tag_name: snapshot-2026-10-12
-          name: snapshot-2026-10-12
-          url: https://github.com/eclipse-openxilenv/openxilenv/releases/tag/snapshot-2026-10-12
+          tag_name: v0.9.3
+          name: v0.9.3
+          url: https://github.com/eclipse-openxilenv/openxilenv/releases/tag/v0.9.3
           published_at: null
       - url: https://github.com/eclipse-openxilenv/.github
         latest_release: null
@@ -398,10 +404,10 @@ categories:
       repositories:
       - url: https://github.com/eclipse-opendut/opendut
         latest_release:
-          tag_name: v0.10.2
-          name: v0.10.2
-          url: https://github.com/eclipse-opendut/opendut/releases/tag/v0.10.2
-          published_at: '2026-06-12T13:57:24Z'
+          tag_name: v0.11.0-alpha.1
+          name: v0.11.0-alpha.1
+          url: https://github.com/eclipse-opendut/opendut/releases/tag/v0.11.0-alpha.1
+          published_at: '2026-12-07T09:22:53Z'
       - url: https://github.com/eclipse-opendut/netbird-build
         latest_release:
           tag_name: v0.68.2-543b4b5004d52fdf3cfdda205fedf87bfd3206e6
@@ -439,11 +445,11 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-muto
       additional_repos:
-      - repo_url: https://github.com/eclipse-muto/messages
-      - repo_url: https://github.com/eclipse-muto/agent
       - repo_url: https://github.com/eclipse-muto/composer
-      - repo_url: https://github.com/eclipse-muto/muto
       - repo_url: https://github.com/eclipse-muto/core
+      - repo_url: https://github.com/eclipse-muto/muto
+      - repo_url: https://github.com/eclipse-muto/agent
+      - repo_url: https://github.com/eclipse-muto/messages
       - repo_url: https://github.com/eclipse-muto/.github
       - repo_url: https://github.com/eclipse-muto/.eclipsefdn
       - repo_url: https://github.com/eclipse-muto/docs
@@ -457,11 +463,9 @@ categories:
       - repo_url: https://github.com/eclipse-muto/liveui-vue
       - repo_url: https://github.com/eclipse-muto/liveui-samples
       repositories:
-      - url: https://github.com/eclipse-muto/messages
-        latest_release: null
-      - url: https://github.com/eclipse-muto/agent
-        latest_release: null
       - url: https://github.com/eclipse-muto/composer
+        latest_release: null
+      - url: https://github.com/eclipse-muto/core
         latest_release: null
       - url: https://github.com/eclipse-muto/muto
         latest_release: &id001
@@ -469,7 +473,9 @@ categories:
           name: v0.42_build_2
           url: https://github.com/eclipse-muto/muto/releases/tag/v0.42_build_2
           published_at: '2026-03-11T08:31:27Z'
-      - url: https://github.com/eclipse-muto/core
+      - url: https://github.com/eclipse-muto/agent
+        latest_release: null
+      - url: https://github.com/eclipse-muto/messages
         latest_release: null
       - url: https://github.com/eclipse-muto/.github
         latest_release: null
@@ -600,9 +606,9 @@ categories:
       repo_url: https://github.com/eclipse-openbsw
       additional_repos:
       - repo_url: https://github.com/eclipse-openbsw/openbsw
+      - repo_url: https://github.com/eclipse-openbsw/.eclipsefdn
       - repo_url: https://github.com/eclipse-openbsw/openbsw-zephyr
       - repo_url: https://github.com/eclipse-openbsw/docker
-      - repo_url: https://github.com/eclipse-openbsw/.eclipsefdn
       - repo_url: https://github.com/eclipse-openbsw/etl
       - repo_url: https://github.com/eclipse-openbsw/.github
       repositories:
@@ -612,6 +618,8 @@ categories:
           name: v0.2.0
           url: https://github.com/eclipse-openbsw/openbsw/releases/tag/v0.2.0
           published_at: null
+      - url: https://github.com/eclipse-openbsw/.eclipsefdn
+        latest_release: null
       - url: https://github.com/eclipse-openbsw/openbsw-zephyr
         latest_release: null
       - url: https://github.com/eclipse-openbsw/docker
@@ -620,8 +628,6 @@ categories:
           name: v0.0.2
           url: https://github.com/eclipse-openbsw/docker/releases/tag/v0.0.2
           published_at: null
-      - url: https://github.com/eclipse-openbsw/.eclipsefdn
-        latest_release: null
       - url: https://github.com/eclipse-openbsw/etl
         latest_release:
           tag_name: 20.43.4
@@ -639,71 +645,73 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-score
       additional_repos:
-      - repo_url: https://github.com/eclipse-score/rules_rust
-      - repo_url: https://github.com/eclipse-score/docs-as-code
-      - repo_url: https://github.com/eclipse-score/lifecycle
-      - repo_url: https://github.com/eclipse-score/process_description
-      - repo_url: https://github.com/eclipse-score/inc_someip_gateway
-      - repo_url: https://github.com/eclipse-score/inc_security_crypto
-      - repo_url: https://github.com/eclipse-score/communication
       - repo_url: https://github.com/eclipse-score/cicd-actions
-      - repo_url: https://github.com/eclipse-score/reference_integration
-      - repo_url: https://github.com/eclipse-score/.github
-      - repo_url: https://github.com/eclipse-score/persistency
-      - repo_url: https://github.com/eclipse-score/score
-      - repo_url: https://github.com/eclipse-score/mcp-servers
+      - repo_url: https://github.com/eclipse-score/diagnostics
+      - repo_url: https://github.com/eclipse-score/os_images
       - repo_url: https://github.com/eclipse-score/baselibs
+      - repo_url: https://github.com/eclipse-score/reference_integration
+      - repo_url: https://github.com/eclipse-score/lifecycle
+      - repo_url: https://github.com/eclipse-score/bazel_cpp_toolchains
+      - repo_url: https://github.com/eclipse-score/time
+      - repo_url: https://github.com/eclipse-score/persistency
+      - repo_url: https://github.com/eclipse-score/crypto
+      - repo_url: https://github.com/eclipse-score/communication
+      - repo_url: https://github.com/eclipse-score/docs-as-code
+      - repo_url: https://github.com/eclipse-score/score
+      - repo_url: https://github.com/eclipse-score/coverage_tool
+      - repo_url: https://github.com/eclipse-score/inc_someip_gateway
       - repo_url: https://github.com/eclipse-score/config_management
-      - repo_url: https://github.com/eclipse-score/score_cpp_policies
+      - repo_url: https://github.com/eclipse-score/logging
+      - repo_url: https://github.com/eclipse-score/process_description
+      - repo_url: https://github.com/eclipse-score/bazel_registry_ui
+      - repo_url: https://github.com/eclipse-score/bazel_registry
       - repo_url: https://github.com/eclipse-score/tooling
       - repo_url: https://github.com/eclipse-score/devcontainer
       - repo_url: https://github.com/eclipse-score/cicd-workflows
-      - repo_url: https://github.com/eclipse-score/qnx_sdp
-      - repo_url: https://github.com/eclipse-score/logging
-      - repo_url: https://github.com/eclipse-score/ai_platform
-      - repo_url: https://github.com/eclipse-score/sbom-tool
-      - repo_url: https://github.com/eclipse-score/module_template
-      - repo_url: https://github.com/eclipse-score/nlohmann_json
-      - repo_url: https://github.com/eclipse-score/os_autosd
-      - repo_url: https://github.com/eclipse-score/bazel_registry
-      - repo_url: https://github.com/eclipse-score/coverage_tool
-      - repo_url: https://github.com/eclipse-score/.eclipsefdn
-      - repo_url: https://github.com/eclipse-score/bazel_registry_ui
-      - repo_url: https://github.com/eclipse-score/time
-      - repo_url: https://github.com/eclipse-score/rules_imagefs
-      - repo_url: https://github.com/eclipse-score/scrample
-      - repo_url: https://github.com/eclipse-score/os_images
-      - repo_url: https://github.com/eclipse-score/infrastructure
-      - repo_url: https://github.com/eclipse-score/score-crates
-      - repo_url: https://github.com/eclipse-score/inc_diagnostics
-      - repo_url: https://github.com/eclipse-score/inc_daal
-      - repo_url: https://github.com/eclipse-score/feo
-      - repo_url: https://github.com/eclipse-score/bazel-tools-cc
-      - repo_url: https://github.com/eclipse-score/bazel-tools-python
-      - repo_url: https://github.com/eclipse-score/kyron
-      - repo_url: https://github.com/eclipse-score/score_rust_policies
-      - repo_url: https://github.com/eclipse-score/toolchains_rust
-      - repo_url: https://github.com/eclipse-score/itf
       - repo_url: https://github.com/eclipse-score/qnx_unit_tests
-      - repo_url: https://github.com/eclipse-score/eclipse-score.github.io
-      - repo_url: https://github.com/eclipse-score/tools
-      - repo_url: https://github.com/eclipse-score/bazel_cpp_toolchains
-      - repo_url: https://github.com/eclipse-score/testing_tools
-      - repo_url: https://github.com/eclipse-score/openssl
-      - repo_url: https://github.com/eclipse-score/inc_ecu_model
-      - repo_url: https://github.com/eclipse-score/toolchains_gcc_packages
-      - repo_url: https://github.com/eclipse-score/dash-license-scan
-      - repo_url: https://github.com/eclipse-score/orchestrator
-      - repo_url: https://github.com/eclipse-score/eclipse-score-website-published
+      - repo_url: https://github.com/eclipse-score/score-crates
+      - repo_url: https://github.com/eclipse-score/toolchains_rust
       - repo_url: https://github.com/eclipse-score/bazel_platforms
+      - repo_url: https://github.com/eclipse-score/.eclipsefdn
+      - repo_url: https://github.com/eclipse-score/tools
+      - repo_url: https://github.com/eclipse-score/mcp-servers
+      - repo_url: https://github.com/eclipse-score/os_autosd
+      - repo_url: https://github.com/eclipse-score/qnx_sdp
+      - repo_url: https://github.com/eclipse-score/rules_rust
+      - repo_url: https://github.com/eclipse-score/infrastructure
+      - repo_url: https://github.com/eclipse-score/.github
+      - repo_url: https://github.com/eclipse-score/kyron
+      - repo_url: https://github.com/eclipse-score/module_template
+      - repo_url: https://github.com/eclipse-score/ai_platform
+      - repo_url: https://github.com/eclipse-score/inc_daal
+      - repo_url: https://github.com/eclipse-score/testing_tools
+      - repo_url: https://github.com/eclipse-score/ferrocene_toolchain_builder
+      - repo_url: https://github.com/eclipse-score/score_rust_policies
+      - repo_url: https://github.com/eclipse-score/dash-license-scan
+      - repo_url: https://github.com/eclipse-score/bazel-tools-python
+      - repo_url: https://github.com/eclipse-score/toolchains_gcc_packages
+      - repo_url: https://github.com/eclipse-score/itf
+      - repo_url: https://github.com/eclipse-score/eclipse-score.github.io
       - repo_url: https://github.com/eclipse-score/eclipse-score-website
-      - repo_url: https://github.com/eclipse-score/more-disk-space
+      - repo_url: https://github.com/eclipse-score/inc_ecu_model
+      - repo_url: https://github.com/eclipse-score/score_cpp_policies
+      - repo_url: https://github.com/eclipse-score/eclipse-score-website-preview
       - repo_url: https://github.com/eclipse-score/apt-install
+      - repo_url: https://github.com/eclipse-score/eclipse-score-website-published
+      - repo_url: https://github.com/eclipse-score/openssl
+      - repo_url: https://github.com/eclipse-score/sbom-tool
+      - repo_url: https://github.com/eclipse-score/contributor_training
+      - repo_url: https://github.com/eclipse-score/feo
+      - repo_url: https://github.com/eclipse-score/scrample
+      - repo_url: https://github.com/eclipse-score/rules_imagefs
+      - repo_url: https://github.com/eclipse-score/bazel-tools-cc
+      - repo_url: https://github.com/eclipse-score/dev_playground
+      - repo_url: https://github.com/eclipse-score/nlohmann_json
+      - repo_url: https://github.com/eclipse-score/inc_ai_platform
+      - repo_url: https://github.com/eclipse-score/orchestrator
+      - repo_url: https://github.com/eclipse-score/more-disk-space
       - repo_url: https://github.com/eclipse-score/toolchains_qnx
       - repo_url: https://github.com/eclipse-score/toolchains_gcc
-      - repo_url: https://github.com/eclipse-score/eclipse-score-website-preview
-      - repo_url: https://github.com/eclipse-score/ferrocene_toolchain_builder
-      - repo_url: https://github.com/eclipse-score/dev_playground
       - repo_url: https://github.com/eclipse-score/baselibs_rust
       - repo_url: https://github.com/eclipse-score/operating_system
       - repo_url: https://github.com/eclipse-score/inc_score_codegen
@@ -718,310 +726,340 @@ categories:
       - repo_url: https://github.com/eclipse-score/examples
       - repo_url: https://github.com/eclipse-score/inc_process_test_management
       repositories:
-      - url: https://github.com/eclipse-score/rules_rust
+      - url: https://github.com/eclipse-score/cicd-actions
         latest_release:
-          tag_name: 0.68.2-score
-          name: 0.68.2-score
-          url: https://github.com/eclipse-score/rules_rust/releases/tag/0.68.2-score
-          published_at: '2026-04-27T07:33:19Z'
-      - url: https://github.com/eclipse-score/docs-as-code
+          tag_name: warm-bazel-repository-cache/v0.0.0
+          name: warm-bazel-repository-cache/v0.0.0
+          url: https://github.com/eclipse-score/cicd-actions/releases/tag/warm-bazel-repository-cache/v0.0.0
+          published_at: '2026-11-18T07:35:04Z'
+      - url: https://github.com/eclipse-score/diagnostics
         latest_release:
-          tag_name: v8.4.0
-          name: v8.4.0
-          url: https://github.com/eclipse-score/docs-as-code/releases/tag/v8.4.0
-          published_at: '2026-10-13T14:23:44Z'
+          tag_name: v0.6.1
+          name: v0.6.1
+          url: https://github.com/eclipse-score/diagnostics/releases/tag/v0.6.1
+          published_at: '2026-12-11T10:51:52Z'
+      - url: https://github.com/eclipse-score/os_images
+        latest_release:
+          tag_name: v0.0.6
+          name: v0.0.6
+          url: https://github.com/eclipse-score/os_images/releases/tag/v0.0.6
+          published_at: '2026-12-01T10:18:25Z'
+      - url: https://github.com/eclipse-score/baselibs
+        latest_release:
+          tag_name: v0.3.0
+          name: v0.3.0
+          url: https://github.com/eclipse-score/baselibs/releases/tag/v0.3.0
+          published_at: '2026-12-10T12:15:43Z'
+      - url: https://github.com/eclipse-score/reference_integration
+        latest_release:
+          tag_name: v1.0.0-pre
+          name: v1.0.0-pre
+          url: https://github.com/eclipse-score/reference_integration/releases/tag/v1.0.0-pre
+          published_at: '2026-12-10T16:21:56Z'
       - url: https://github.com/eclipse-score/lifecycle
+        latest_release:
+          tag_name: v0.12.1
+          name: v0.12.1
+          url: https://github.com/eclipse-score/lifecycle/releases/tag/v0.12.1
+          published_at: '2026-12-09T11:11:36Z'
+      - url: https://github.com/eclipse-score/bazel_cpp_toolchains
+        latest_release:
+          tag_name: v1.1.0
+          name: v1.1.0
+          url: https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.1.0
+          published_at: '2026-11-26T08:50:48Z'
+      - url: https://github.com/eclipse-score/time
+        latest_release:
+          tag_name: v0.6.0
+          name: v0.6.0
+          url: https://github.com/eclipse-score/time/releases/tag/v0.6.0
+          published_at: '2026-12-11T09:48:14Z'
+      - url: https://github.com/eclipse-score/persistency
+        latest_release:
+          tag_name: v1.0.0
+          name: v1.0.0
+          url: https://github.com/eclipse-score/persistency/releases/tag/v1.0.0
+          published_at: '2026-12-04T15:57:47Z'
+      - url: https://github.com/eclipse-score/crypto
+        latest_release:
+          tag_name: v0.1.0
+          name: v0.1.0
+          url: https://github.com/eclipse-score/crypto/releases/tag/v0.1.0
+          published_at: '2026-11-26T13:07:27Z'
+      - url: https://github.com/eclipse-score/communication
         latest_release:
           tag_name: v0.7.0
           name: v0.7.0
-          url: https://github.com/eclipse-score/lifecycle/releases/tag/v0.7.0
-          published_at: '2026-09-17T12:24:40Z'
-      - url: https://github.com/eclipse-score/process_description
+          url: https://github.com/eclipse-score/communication/releases/tag/v0.7.0
+          published_at: '2026-12-10T15:37:46Z'
+      - url: https://github.com/eclipse-score/docs-as-code
         latest_release:
-          tag_name: v2.1.2
-          name: v2.1.2
-          url: https://github.com/eclipse-score/process_description/releases/tag/v2.1.2
-          published_at: '2026-08-24T15:21:23Z'
-      - url: https://github.com/eclipse-score/inc_someip_gateway
-        latest_release: null
-      - url: https://github.com/eclipse-score/inc_security_crypto
-        latest_release: null
-      - url: https://github.com/eclipse-score/communication
-        latest_release:
-          tag_name: v0.5.0
-          name: v0.5.0
-          url: https://github.com/eclipse-score/communication/releases/tag/v0.5.0
-          published_at: '2026-10-01T15:39:17Z'
-      - url: https://github.com/eclipse-score/cicd-actions
-        latest_release:
-          tag_name: setup-bazel-cache/v0.1.0
-          name: ''
-          url: https://github.com/eclipse-score/cicd-actions/releases/tag/setup-bazel-cache/v0.1.0
-          published_at: '2026-09-22T09:54:42Z'
-      - url: https://github.com/eclipse-score/reference_integration
-        latest_release:
-          tag_name: v0.9.0
-          name: v0.9.0
-          url: https://github.com/eclipse-score/reference_integration/releases/tag/v0.9.0
-          published_at: '2026-09-07T15:02:53Z'
-      - url: https://github.com/eclipse-score/.github
-        latest_release: null
-      - url: https://github.com/eclipse-score/persistency
-        latest_release:
-          tag_name: v0.3.5
-          name: Release v0.3.5
-          url: https://github.com/eclipse-score/persistency/releases/tag/v0.3.5
-          published_at: '2026-08-25T15:57:33Z'
+          tag_name: v10.0.0
+          name: v10.0.0
+          url: https://github.com/eclipse-score/docs-as-code/releases/tag/v10.0.0
+          published_at: '2026-12-09T09:00:11Z'
       - url: https://github.com/eclipse-score/score
         latest_release:
-          tag_name: v0.7.3
-          name: v0.7.3
-          url: https://github.com/eclipse-score/score/releases/tag/v0.7.3
-          published_at: '2026-10-07T14:25:34Z'
-      - url: https://github.com/eclipse-score/mcp-servers
+          tag_name: v0.8.0
+          name: v0.8.0
+          url: https://github.com/eclipse-score/score/releases/tag/v0.8.0
+          published_at: '2026-12-11T12:40:08Z'
+      - url: https://github.com/eclipse-score/coverage_tool
         latest_release:
-          tag_name: v0.1.0
-          name: v0.1.0
-          url: https://github.com/eclipse-score/mcp-servers/releases/tag/v0.1.0
-          published_at: '2026-10-15T09:56:40Z'
-      - url: https://github.com/eclipse-score/baselibs
-        latest_release:
-          tag_name: v0.2.15
-          name: v0.2.15
-          url: https://github.com/eclipse-score/baselibs/releases/tag/v0.2.15
-          published_at: '2026-10-14T09:33:14Z'
+          tag_name: v0.4.2
+          name: v0.4.2
+          url: https://github.com/eclipse-score/coverage_tool/releases/tag/v0.4.2
+          published_at: '2026-10-19T09:44:39Z'
+      - url: https://github.com/eclipse-score/inc_someip_gateway
+        latest_release: null
       - url: https://github.com/eclipse-score/config_management
         latest_release:
-          tag_name: v0.2.0
-          name: v0.2.0
-          url: https://github.com/eclipse-score/config_management/releases/tag/v0.2.0
-          published_at: '2026-09-03T13:49:47Z'
-      - url: https://github.com/eclipse-score/score_cpp_policies
-        latest_release:
-          tag_name: v0.1.1
-          name: v0.1.1
-          url: https://github.com/eclipse-score/score_cpp_policies/releases/tag/v0.1.1
-          published_at: '2026-08-27T10:44:05Z'
-      - url: https://github.com/eclipse-score/tooling
-        latest_release:
-          tag_name: v3.0.0
-          name: v3.0.0
-          url: https://github.com/eclipse-score/tooling/releases/tag/v3.0.0
-          published_at: '2026-10-14T12:39:10Z'
-      - url: https://github.com/eclipse-score/devcontainer
-        latest_release:
-          tag_name: v1.11.2
-          name: v1.11.2
-          url: https://github.com/eclipse-score/devcontainer/releases/tag/v1.11.2
-          published_at: '2026-10-13T10:16:59Z'
-      - url: https://github.com/eclipse-score/cicd-workflows
-        latest_release:
-          tag_name: v0.0.3
-          name: v0.0.3
-          url: https://github.com/eclipse-score/cicd-workflows/releases/tag/v0.0.3
-          published_at: '2026-08-14T09:16:52Z'
-      - url: https://github.com/eclipse-score/qnx_sdp
-        latest_release:
-          tag_name: v0.0.1
-          name: v0.0.1
-          url: https://github.com/eclipse-score/qnx_sdp/releases/tag/v0.0.1
-          published_at: '2026-10-07T13:40:38Z'
+          tag_name: v0.3.7
+          name: v0.3.7
+          url: https://github.com/eclipse-score/config_management/releases/tag/v0.3.7
+          published_at: '2026-12-04T10:24:29Z'
       - url: https://github.com/eclipse-score/logging
         latest_release:
-          tag_name: v0.2.4
-          name: v0.2.4
-          url: https://github.com/eclipse-score/logging/releases/tag/v0.2.4
-          published_at: '2026-09-03T17:13:29Z'
-      - url: https://github.com/eclipse-score/ai_platform
+          tag_name: v0.2.11
+          name: v0.2.11
+          url: https://github.com/eclipse-score/logging/releases/tag/v0.2.11
+          published_at: '2026-12-07T08:48:17Z'
+      - url: https://github.com/eclipse-score/process_description
+        latest_release:
+          tag_name: v2.3.2
+          name: v2.3.2
+          url: https://github.com/eclipse-score/process_description/releases/tag/v2.3.2
+          published_at: '2026-12-10T11:14:09Z'
+      - url: https://github.com/eclipse-score/bazel_registry_ui
         latest_release: null
-      - url: https://github.com/eclipse-score/sbom-tool
-        latest_release:
-          tag_name: v0.1.1
-          name: v0.1.1
-          url: https://github.com/eclipse-score/sbom-tool/releases/tag/v0.1.1
-          published_at: '2026-08-24T15:23:12Z'
-      - url: https://github.com/eclipse-score/module_template
-        latest_release:
-          tag_name: v0.1.0
-          name: v0.1.0
-          url: https://github.com/eclipse-score/module_template/releases/tag/v0.1.0
-          published_at: '2026-08-21T05:06:56Z'
-      - url: https://github.com/eclipse-score/nlohmann_json
-        latest_release:
-          tag_name: v3.12.0-tsf.1
-          name: v3.12.0-tsf.1
-          url: https://github.com/eclipse-score/nlohmann_json/releases/tag/v3.12.0-tsf.1
-          published_at: '2026-04-29T09:16:21Z'
-      - url: https://github.com/eclipse-score/os_autosd
-        latest_release:
-          tag_name: v0.0.2
-          name: v0.0.2
-          url: https://github.com/eclipse-score/os_autosd/releases/tag/v0.0.2
-          published_at: '2026-07-24T11:32:15Z'
       - url: https://github.com/eclipse-score/bazel_registry
         latest_release:
           tag_name: v0.5.0-beta
           name: v0.5.0-beta
           url: https://github.com/eclipse-score/bazel_registry/releases/tag/v0.5.0-beta
           published_at: '2025-12-22T12:39:41Z'
-      - url: https://github.com/eclipse-score/coverage_tool
+      - url: https://github.com/eclipse-score/tooling
         latest_release:
-          tag_name: v0.4.1
-          name: v0.4.1
-          url: https://github.com/eclipse-score/coverage_tool/releases/tag/v0.4.1
-          published_at: '2026-10-13T11:26:37Z'
+          tag_name: v3.2.1
+          name: v3.2.1
+          url: https://github.com/eclipse-score/tooling/releases/tag/v3.2.1
+          published_at: '2026-12-03T14:10:03Z'
+      - url: https://github.com/eclipse-score/devcontainer
+        latest_release:
+          tag_name: v1.15.0
+          name: v1.15.0
+          url: https://github.com/eclipse-score/devcontainer/releases/tag/v1.15.0
+          published_at: '2026-11-30T00:11:02Z'
+      - url: https://github.com/eclipse-score/cicd-workflows
+        latest_release:
+          tag_name: bazel/v0.3.0
+          name: bazel/v0.3.0
+          url: https://github.com/eclipse-score/cicd-workflows/releases/tag/bazel/v0.3.0
+          published_at: '2026-12-09T12:05:10Z'
+      - url: https://github.com/eclipse-score/qnx_unit_tests
+        latest_release:
+          tag_name: 0.3.0
+          name: 0.3.0
+          url: https://github.com/eclipse-score/qnx_unit_tests/releases/tag/0.3.0
+          published_at: '2026-10-29T11:34:50Z'
+      - url: https://github.com/eclipse-score/score-crates
+        latest_release:
+          tag_name: v0.0.16
+          name: v0.0.16
+          url: https://github.com/eclipse-score/score-crates/releases/tag/v0.0.16
+          published_at: '2026-11-24T09:21:31Z'
+      - url: https://github.com/eclipse-score/toolchains_rust
+        latest_release:
+          tag_name: v0.10.1
+          name: v0.10.1
+          url: https://github.com/eclipse-score/toolchains_rust/releases/tag/v0.10.1
+          published_at: '2026-11-19T09:37:05Z'
+      - url: https://github.com/eclipse-score/bazel_platforms
+        latest_release:
+          tag_name: v1.3.0
+          name: v1.3.0
+          url: https://github.com/eclipse-score/bazel_platforms/releases/tag/v1.3.0
+          published_at: '2026-11-10T13:52:43Z'
       - url: https://github.com/eclipse-score/.eclipsefdn
         latest_release: null
-      - url: https://github.com/eclipse-score/bazel_registry_ui
-        latest_release: null
-      - url: https://github.com/eclipse-score/time
+      - url: https://github.com/eclipse-score/tools
         latest_release:
-          tag_name: v0.0.2
-          name: v0.0.2
-          url: https://github.com/eclipse-score/time/releases/tag/v0.0.2
-          published_at: '2026-09-03T06:54:48Z'
-      - url: https://github.com/eclipse-score/rules_imagefs
+          tag_name: v0.0.5
+          name: v0.0.5
+          url: https://github.com/eclipse-score/tools/releases/tag/v0.0.5
+          published_at: '2026-11-25T18:18:54Z'
+      - url: https://github.com/eclipse-score/mcp-servers
+        latest_release:
+          tag_name: v0.2.19
+          name: v0.2.19
+          url: https://github.com/eclipse-score/mcp-servers/releases/tag/v0.2.19
+          published_at: '2026-11-30T17:22:22Z'
+      - url: https://github.com/eclipse-score/os_autosd
+        latest_release:
+          tag_name: v0.2.0
+          name: v0.2.0
+          url: https://github.com/eclipse-score/os_autosd/releases/tag/v0.2.0
+          published_at: '2026-10-30T12:51:10Z'
+      - url: https://github.com/eclipse-score/qnx_sdp
         latest_release:
           tag_name: v0.1.0
           name: v0.1.0
-          url: https://github.com/eclipse-score/rules_imagefs/releases/tag/v0.1.0
-          published_at: '2026-09-03T10:19:07Z'
-      - url: https://github.com/eclipse-score/scrample
+          url: https://github.com/eclipse-score/qnx_sdp/releases/tag/v0.1.0
+          published_at: '2026-11-24T08:43:38Z'
+      - url: https://github.com/eclipse-score/rules_rust
         latest_release:
-          tag_name: v0.1.1
-          name: v0.1.1
-          url: https://github.com/eclipse-score/scrample/releases/tag/v0.1.1
-          published_at: '2026-01-26T13:25:47Z'
-      - url: https://github.com/eclipse-score/os_images
-        latest_release:
-          tag_name: v0.0.0
-          name: v0.0.0
-          url: https://github.com/eclipse-score/os_images/releases/tag/v0.0.0
-          published_at: '2026-09-10T14:10:25Z'
+          tag_name: 0.68.2-score
+          name: 0.68.2-score
+          url: https://github.com/eclipse-score/rules_rust/releases/tag/0.68.2-score
+          published_at: '2026-04-27T07:33:19Z'
       - url: https://github.com/eclipse-score/infrastructure
         latest_release: null
-      - url: https://github.com/eclipse-score/score-crates
+      - url: https://github.com/eclipse-score/.github
+        latest_release: null
+      - url: https://github.com/eclipse-score/kyron
         latest_release:
-          tag_name: v0.0.13
-          name: v0.0.13
-          url: https://github.com/eclipse-score/score-crates/releases/tag/v0.0.13
-          published_at: '2026-10-06T08:08:58Z'
-      - url: https://github.com/eclipse-score/inc_diagnostics
+          tag_name: v1.0.1
+          name: v1.0.1
+          url: https://github.com/eclipse-score/kyron/releases/tag/v1.0.1
+          published_at: '2026-12-10T10:02:25Z'
+      - url: https://github.com/eclipse-score/module_template
+        latest_release:
+          tag_name: v0.3.0
+          name: v0.3.0
+          url: https://github.com/eclipse-score/module_template/releases/tag/v0.3.0
+          published_at: '2026-12-04T07:01:45Z'
+      - url: https://github.com/eclipse-score/ai_platform
         latest_release: null
       - url: https://github.com/eclipse-score/inc_daal
         latest_release: null
-      - url: https://github.com/eclipse-score/feo
+      - url: https://github.com/eclipse-score/testing_tools
         latest_release:
-          tag_name: v1.0.5
-          name: v1.0.5
-          url: https://github.com/eclipse-score/feo/releases/tag/v1.0.5
-          published_at: '2026-02-19T13:44:59Z'
-      - url: https://github.com/eclipse-score/bazel-tools-cc
+          tag_name: v0.5.0
+          name: v0.5.0
+          url: https://github.com/eclipse-score/testing_tools/releases/tag/v0.5.0
+          published_at: '2026-10-27T13:12:00Z'
+      - url: https://github.com/eclipse-score/ferrocene_toolchain_builder
         latest_release:
-          tag_name: v0.1.0
-          name: v0.1.0
-          url: https://github.com/eclipse-score/bazel-tools-cc/releases/tag/v0.1.0
-          published_at: '2025-12-15T06:13:22Z'
-      - url: https://github.com/eclipse-score/bazel-tools-python
-        latest_release:
-          tag_name: v0.1.3
-          name: v0.1.3
-          url: https://github.com/eclipse-score/bazel-tools-python/releases/tag/v0.1.3
-          published_at: '2025-11-25T13:52:14Z'
-      - url: https://github.com/eclipse-score/kyron
-        latest_release:
-          tag_name: v0.1.4
-          name: v0.1.4
-          url: https://github.com/eclipse-score/kyron/releases/tag/v0.1.4
-          published_at: '2026-08-31T06:51:54Z'
+          tag_name: 1.3.1
+          name: 1.3.1
+          url: https://github.com/eclipse-score/ferrocene_toolchain_builder/releases/tag/1.3.1
+          published_at: '2026-07-30T14:34:55Z'
       - url: https://github.com/eclipse-score/score_rust_policies
         latest_release:
           tag_name: 0.0.5
           name: 0.0.5
           url: https://github.com/eclipse-score/score_rust_policies/releases/tag/0.0.5
           published_at: '2026-02-05T12:08:56Z'
-      - url: https://github.com/eclipse-score/toolchains_rust
-        latest_release:
-          tag_name: v0.10.0
-          name: Ferrocene artifacts updated to ferrocene_toolchain_builder 1.3.1
-          url: https://github.com/eclipse-score/toolchains_rust/releases/tag/v0.10.0
-          published_at: '2026-07-31T07:31:49Z'
-      - url: https://github.com/eclipse-score/itf
-        latest_release:
-          tag_name: v0.6.0
-          name: v0.6.0
-          url: https://github.com/eclipse-score/itf/releases/tag/v0.6.0
-          published_at: '2026-10-08T11:32:25Z'
-      - url: https://github.com/eclipse-score/qnx_unit_tests
-        latest_release:
-          tag_name: 0.2.0
-          name: 0.2.0
-          url: https://github.com/eclipse-score/qnx_unit_tests/releases/tag/0.2.0
-          published_at: '2026-06-21T03:43:22Z'
-      - url: https://github.com/eclipse-score/eclipse-score.github.io
-        latest_release: null
-      - url: https://github.com/eclipse-score/tools
-        latest_release:
-          tag_name: v0.0.3
-          name: v0.0.3
-          url: https://github.com/eclipse-score/tools/releases/tag/v0.0.3
-          published_at: '2026-09-30T14:31:47Z'
-      - url: https://github.com/eclipse-score/bazel_cpp_toolchains
-        latest_release:
-          tag_name: v1.0.5-rc1
-          name: v1.0.5-rc1
-          url: https://github.com/eclipse-score/bazel_cpp_toolchains/releases/tag/v1.0.5-rc1
-          published_at: '2026-10-02T13:19:53Z'
-      - url: https://github.com/eclipse-score/testing_tools
-        latest_release:
-          tag_name: v0.4.1
-          name: v0.4.1
-          url: https://github.com/eclipse-score/testing_tools/releases/tag/v0.4.1
-          published_at: '2026-04-29T19:20:34Z'
-      - url: https://github.com/eclipse-score/openssl
-        latest_release: null
-      - url: https://github.com/eclipse-score/inc_ecu_model
-        latest_release: null
-      - url: https://github.com/eclipse-score/toolchains_gcc_packages
-        latest_release:
-          tag_name: v0.0.5
-          name: v0.0.5
-          url: https://github.com/eclipse-score/toolchains_gcc_packages/releases/tag/v0.0.5
-          published_at: '2026-08-11T13:44:33Z'
       - url: https://github.com/eclipse-score/dash-license-scan
         latest_release:
           tag_name: v0.0.1a1
           name: v0.0.1a1 - First Release Attempt
           url: https://github.com/eclipse-score/dash-license-scan/releases/tag/v0.0.1a1
           published_at: '2025-12-19T07:02:56Z'
+      - url: https://github.com/eclipse-score/bazel-tools-python
+        latest_release:
+          tag_name: v0.1.3
+          name: v0.1.3
+          url: https://github.com/eclipse-score/bazel-tools-python/releases/tag/v0.1.3
+          published_at: '2025-11-25T13:52:14Z'
+      - url: https://github.com/eclipse-score/toolchains_gcc_packages
+        latest_release:
+          tag_name: v0.0.5
+          name: v0.0.5
+          url: https://github.com/eclipse-score/toolchains_gcc_packages/releases/tag/v0.0.5
+          published_at: '2026-08-11T13:44:33Z'
+      - url: https://github.com/eclipse-score/itf
+        latest_release:
+          tag_name: v1.0.0
+          name: v1.0.0
+          url: https://github.com/eclipse-score/itf/releases/tag/v1.0.0
+          published_at: '2026-11-30T15:21:03Z'
+      - url: https://github.com/eclipse-score/eclipse-score.github.io
+        latest_release: null
+      - url: https://github.com/eclipse-score/eclipse-score-website
+        latest_release: null
+      - url: https://github.com/eclipse-score/inc_ecu_model
+        latest_release: null
+      - url: https://github.com/eclipse-score/score_cpp_policies
+        latest_release:
+          tag_name: v0.1.3
+          name: v0.1.3
+          url: https://github.com/eclipse-score/score_cpp_policies/releases/tag/v0.1.3
+          published_at: '2026-11-24T11:51:20Z'
+      - url: https://github.com/eclipse-score/eclipse-score-website-preview
+        latest_release: null
+      - url: https://github.com/eclipse-score/apt-install
+        latest_release:
+          tag_name: v2.0.0
+          name: v2.0.0
+          url: https://github.com/eclipse-score/apt-install/releases/tag/v2.0.0
+          published_at: '2026-12-07T10:12:27Z'
+      - url: https://github.com/eclipse-score/eclipse-score-website-published
+        latest_release: null
+      - url: https://github.com/eclipse-score/openssl
+        latest_release:
+          tag_name: v0.2.3
+          name: v0.2.3
+          url: https://github.com/eclipse-score/openssl/releases/tag/v0.2.3
+          published_at: '2026-12-04T07:03:28Z'
+      - url: https://github.com/eclipse-score/sbom-tool
+        latest_release:
+          tag_name: v0.1.2
+          name: v0.1.2
+          url: https://github.com/eclipse-score/sbom-tool/releases/tag/v0.1.2
+          published_at: '2026-11-30T15:25:09Z'
+      - url: https://github.com/eclipse-score/contributor_training
+        latest_release: null
+      - url: https://github.com/eclipse-score/feo
+        latest_release:
+          tag_name: v1.0.6
+          name: v1.0.6
+          url: https://github.com/eclipse-score/feo/releases/tag/v1.0.6
+          published_at: '2026-11-30T11:26:58Z'
+      - url: https://github.com/eclipse-score/scrample
+        latest_release:
+          tag_name: v0.1.1
+          name: v0.1.1
+          url: https://github.com/eclipse-score/scrample/releases/tag/v0.1.1
+          published_at: '2026-01-26T13:25:47Z'
+      - url: https://github.com/eclipse-score/rules_imagefs
+        latest_release:
+          tag_name: v0.2.1
+          name: v0.2.1
+          url: https://github.com/eclipse-score/rules_imagefs/releases/tag/v0.2.1
+          published_at: '2026-11-26T15:15:39Z'
+      - url: https://github.com/eclipse-score/bazel-tools-cc
+        latest_release:
+          tag_name: v0.1.0
+          name: v0.1.0
+          url: https://github.com/eclipse-score/bazel-tools-cc/releases/tag/v0.1.0
+          published_at: '2025-12-15T06:13:22Z'
+      - url: https://github.com/eclipse-score/dev_playground
+        latest_release:
+          tag_name: v0.0.1
+          name: v0.0.1
+          url: https://github.com/eclipse-score/dev_playground/releases/tag/v0.0.1
+          published_at: '2026-06-16T10:04:55Z'
+      - url: https://github.com/eclipse-score/nlohmann_json
+        latest_release:
+          tag_name: v3.12.0-tsf.1
+          name: v3.12.0-tsf.1
+          url: https://github.com/eclipse-score/nlohmann_json/releases/tag/v3.12.0-tsf.1
+          published_at: '2026-04-29T09:16:21Z'
+      - url: https://github.com/eclipse-score/inc_ai_platform
+        latest_release: null
       - url: https://github.com/eclipse-score/orchestrator
         latest_release:
           tag_name: v0.1.1
           name: v0.1.1
           url: https://github.com/eclipse-score/orchestrator/releases/tag/v0.1.1
           published_at: '2026-04-30T09:23:42Z'
-      - url: https://github.com/eclipse-score/eclipse-score-website-published
-        latest_release: null
-      - url: https://github.com/eclipse-score/bazel_platforms
-        latest_release:
-          tag_name: v1.1.0
-          name: v1.1.0
-          url: https://github.com/eclipse-score/bazel_platforms/releases/tag/v1.1.0
-          published_at: '2026-08-28T20:43:54Z'
-      - url: https://github.com/eclipse-score/eclipse-score-website
-        latest_release: null
       - url: https://github.com/eclipse-score/more-disk-space
         latest_release:
           tag_name: v1.3.0
           name: v1.3.0
           url: https://github.com/eclipse-score/more-disk-space/releases/tag/v1.3.0
           published_at: '2026-08-18T12:13:17Z'
-      - url: https://github.com/eclipse-score/apt-install
-        latest_release:
-          tag_name: v1.0.0
-          name: v1.0.0
-          url: https://github.com/eclipse-score/apt-install/releases/tag/v1.0.0
-          published_at: null
       - url: https://github.com/eclipse-score/toolchains_qnx
         latest_release:
           tag_name: v0.0.7
@@ -1034,20 +1072,6 @@ categories:
           name: v0.0.7
           url: https://github.com/eclipse-score/toolchains_gcc/releases/tag/v0.0.7
           published_at: '2025-12-02T16:15:45Z'
-      - url: https://github.com/eclipse-score/eclipse-score-website-preview
-        latest_release: null
-      - url: https://github.com/eclipse-score/ferrocene_toolchain_builder
-        latest_release:
-          tag_name: 1.3.1
-          name: 1.3.1
-          url: https://github.com/eclipse-score/ferrocene_toolchain_builder/releases/tag/1.3.1
-          published_at: '2026-07-30T14:34:55Z'
-      - url: https://github.com/eclipse-score/dev_playground
-        latest_release:
-          tag_name: v0.0.1
-          name: v0.0.1
-          url: https://github.com/eclipse-score/dev_playground/releases/tag/v0.0.1
-          published_at: '2026-06-16T10:04:55Z'
       - url: https://github.com/eclipse-score/baselibs_rust
         latest_release:
           tag_name: v0.1.2
@@ -1078,7 +1102,7 @@ categories:
         latest_release: null
       - url: https://github.com/eclipse-score/inc_process_test_management
         latest_release: null
-      logo: S_CORE_logo.png
+      logo: Eclipse-S-CORE-colour-stacked.png
     - name: Eclipse Automotive API Framework
       description: Decoupling of the application logic from the basic software stack
         enables automotive suppliers (no matter if Tier-1 or in-house teams at an
@@ -1118,11 +1142,17 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-autosd
       additional_repos:
+      - repo_url: https://github.com/eclipse-autosd/integration-score
+      - repo_url: https://github.com/eclipse-autosd/integration-service-to-signal
       - repo_url: https://github.com/eclipse-autosd/.eclipsefdn
       - repo_url: https://github.com/eclipse-autosd/eclipse-autosd
       - repo_url: https://github.com/eclipse-autosd/.github
       - repo_url: https://github.com/eclipse-autosd/setup-aib
       repositories:
+      - url: https://github.com/eclipse-autosd/integration-score
+        latest_release: null
+      - url: https://github.com/eclipse-autosd/integration-service-to-signal
+        latest_release: null
       - url: https://github.com/eclipse-autosd/.eclipsefdn
         latest_release: null
       - url: https://github.com/eclipse-autosd/eclipse-autosd
@@ -1144,33 +1174,38 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-sdv-blueprints
       additional_repos:
-      - repo_url: https://github.com/eclipse-sdv-blueprints/fleet-management
+      - repo_url: https://github.com/eclipse-sdv-blueprints/blueprints
+      - repo_url: https://github.com/eclipse-sdv-blueprints/scenario-orchestration
       - repo_url: https://github.com/eclipse-sdv-blueprints/e2e-vehicle-signals
       - repo_url: https://github.com/eclipse-sdv-blueprints/blueprints-website
-      - repo_url: https://github.com/eclipse-sdv-blueprints/.github
-      - repo_url: https://github.com/eclipse-sdv-blueprints/carmate
       - repo_url: https://github.com/eclipse-sdv-blueprints/commercial-sdv-stack
+      - repo_url: https://github.com/eclipse-sdv-blueprints/.github
+      - repo_url: https://github.com/eclipse-sdv-blueprints/fleet-management
       - repo_url: https://github.com/eclipse-sdv-blueprints/.eclipsefdn
+      - repo_url: https://github.com/eclipse-sdv-blueprints/carmate
       - repo_url: https://github.com/eclipse-sdv-blueprints/companion-application
       - repo_url: https://github.com/eclipse-sdv-blueprints/insurance
       - repo_url: https://github.com/eclipse-sdv-blueprints/ros-racer
       - repo_url: https://github.com/eclipse-sdv-blueprints/service-to-signal
-      - repo_url: https://github.com/eclipse-sdv-blueprints/blueprints
       - repo_url: https://github.com/eclipse-sdv-blueprints/software-orchestration
       repositories:
-      - url: https://github.com/eclipse-sdv-blueprints/fleet-management
+      - url: https://github.com/eclipse-sdv-blueprints/blueprints
+        latest_release: null
+      - url: https://github.com/eclipse-sdv-blueprints/scenario-orchestration
         latest_release: null
       - url: https://github.com/eclipse-sdv-blueprints/e2e-vehicle-signals
         latest_release: null
       - url: https://github.com/eclipse-sdv-blueprints/blueprints-website
         latest_release: null
-      - url: https://github.com/eclipse-sdv-blueprints/.github
-        latest_release: null
-      - url: https://github.com/eclipse-sdv-blueprints/carmate
-        latest_release: null
       - url: https://github.com/eclipse-sdv-blueprints/commercial-sdv-stack
         latest_release: null
+      - url: https://github.com/eclipse-sdv-blueprints/.github
+        latest_release: null
+      - url: https://github.com/eclipse-sdv-blueprints/fleet-management
+        latest_release: null
       - url: https://github.com/eclipse-sdv-blueprints/.eclipsefdn
+        latest_release: null
+      - url: https://github.com/eclipse-sdv-blueprints/carmate
         latest_release: null
       - url: https://github.com/eclipse-sdv-blueprints/companion-application
         latest_release: null
@@ -1179,8 +1214,6 @@ categories:
       - url: https://github.com/eclipse-sdv-blueprints/ros-racer
         latest_release: null
       - url: https://github.com/eclipse-sdv-blueprints/service-to-signal
-        latest_release: null
-      - url: https://github.com/eclipse-sdv-blueprints/blueprints
         latest_release: null
       - url: https://github.com/eclipse-sdv-blueprints/software-orchestration
         latest_release: null
@@ -1193,23 +1226,23 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-sdv-landscape
       additional_repos:
+      - repo_url: https://github.com/eclipse-sdv-landscape/sdv-landscape
       - repo_url: https://github.com/eclipse-sdv-landscape/.github
       - repo_url: https://github.com/eclipse-sdv-landscape/.eclipsefdn
-      - repo_url: https://github.com/eclipse-sdv-landscape/sdv-landscape
       - repo_url: https://github.com/eclipse-sdv-landscape/sdv-dictionary
       - repo_url: https://github.com/eclipse-sdv-landscape/the-automotive-collection
       - repo_url: https://github.com/eclipse-sdv-landscape/website
       repositories:
-      - url: https://github.com/eclipse-sdv-landscape/.github
-        latest_release: null
-      - url: https://github.com/eclipse-sdv-landscape/.eclipsefdn
-        latest_release: null
       - url: https://github.com/eclipse-sdv-landscape/sdv-landscape
         latest_release:
           tag_name: v.0.1.0
           name: v.0.1.0-milestone-release
           url: https://github.com/eclipse-sdv-landscape/sdv-landscape/releases/tag/v.0.1.0
           published_at: '2026-07-10T06:33:57Z'
+      - url: https://github.com/eclipse-sdv-landscape/.github
+        latest_release: null
+      - url: https://github.com/eclipse-sdv-landscape/.eclipsefdn
+        latest_release: null
       - url: https://github.com/eclipse-sdv-landscape/sdv-dictionary
         latest_release: null
       - url: https://github.com/eclipse-sdv-landscape/the-automotive-collection
@@ -1233,16 +1266,16 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-threadx
       additional_repos:
-      - repo_url: https://github.com/eclipse-threadx/filex
+      - repo_url: https://github.com/eclipse-threadx/guix
       - repo_url: https://github.com/eclipse-threadx/netxduo
       - repo_url: https://github.com/eclipse-threadx/threadx
-      - repo_url: https://github.com/eclipse-threadx/zonex
-      - repo_url: https://github.com/eclipse-threadx/guix
+      - repo_url: https://github.com/eclipse-threadx/rtos-docs-asciidoc
       - repo_url: https://github.com/eclipse-threadx/usbx
       - repo_url: https://github.com/eclipse-threadx/rtos-docs-html
-      - repo_url: https://github.com/eclipse-threadx/rtos-docs-asciidoc
-      - repo_url: https://github.com/eclipse-threadx/samplex
       - repo_url: https://github.com/eclipse-threadx/levelx
+      - repo_url: https://github.com/eclipse-threadx/filex
+      - repo_url: https://github.com/eclipse-threadx/zonex
+      - repo_url: https://github.com/eclipse-threadx/samplex
       - repo_url: https://github.com/eclipse-threadx/.eclipsefdn
       - repo_url: https://github.com/eclipse-threadx/supported-platforms
       - repo_url: https://github.com/eclipse-threadx/discussions
@@ -1255,36 +1288,30 @@ categories:
       - repo_url: https://github.com/eclipse-threadx/.github
       - repo_url: https://github.com/eclipse-threadx/cmsis-packs
       repositories:
-      - url: https://github.com/eclipse-threadx/filex
-        latest_release:
-          tag_name: v6.5.2.202603_rel
-          name: Eclipse ThreadX FileX v6.5.2.202603
-          url: https://github.com/eclipse-threadx/filex/releases/tag/v6.5.2.202603_rel
-          published_at: '2026-10-02T19:06:29Z'
-      - url: https://github.com/eclipse-threadx/netxduo
-        latest_release:
-          tag_name: v6.5.2.202603a_rel
-          name: Eclipse ThreadX NetX Duo 6.5.2.202603a
-          url: https://github.com/eclipse-threadx/netxduo/releases/tag/v6.5.2.202603a_rel
-          published_at: '2026-10-13T02:07:09Z'
-      - url: https://github.com/eclipse-threadx/threadx
-        latest_release:
-          tag_name: v6.5.2.202603_rel
-          name: Eclipse ThreadX v6.5.2.202603
-          url: https://github.com/eclipse-threadx/threadx/releases/tag/v6.5.2.202603_rel
-          published_at: '2026-10-02T19:05:00Z'
-      - url: https://github.com/eclipse-threadx/zonex
-        latest_release:
-          tag_name: v0.1.0.202603_rel
-          name: Eclipse ThreadX ZoneX v0.1.0.202603
-          url: https://github.com/eclipse-threadx/zonex/releases/tag/v0.1.0.202603_rel
-          published_at: '2026-09-09T18:04:36Z'
       - url: https://github.com/eclipse-threadx/guix
         latest_release:
           tag_name: v6.5.2.202603_rel
           name: Eclipse ThreadX GUIX v6.5.2.202603
           url: https://github.com/eclipse-threadx/guix/releases/tag/v6.5.2.202603_rel
           published_at: '2026-10-02T19:12:23Z'
+      - url: https://github.com/eclipse-threadx/netxduo
+        latest_release:
+          tag_name: v6.5.2.202603b_rel
+          name: Eclipse ThreadX NetX Duo 6.5.2.202603b
+          url: https://github.com/eclipse-threadx/netxduo/releases/tag/v6.5.2.202603b_rel
+          published_at: '2026-11-01T17:34:30Z'
+      - url: https://github.com/eclipse-threadx/threadx
+        latest_release:
+          tag_name: v6.5.2.202603b_rel
+          name: Eclipse ThreadX v6.5.2.202603b
+          url: https://github.com/eclipse-threadx/threadx/releases/tag/v6.5.2.202603b_rel
+          published_at: '2026-11-01T17:34:24Z'
+      - url: https://github.com/eclipse-threadx/rtos-docs-asciidoc
+        latest_release:
+          tag_name: v6.5.1_rel
+          name: Eclipse ThreadX Documentation v6.5.1
+          url: https://github.com/eclipse-threadx/rtos-docs-asciidoc/releases/tag/v6.5.1_rel
+          published_at: '2026-06-30T20:54:33Z'
       - url: https://github.com/eclipse-threadx/usbx
         latest_release:
           tag_name: v6.5.2.202603_rel
@@ -1293,24 +1320,30 @@ categories:
           published_at: '2026-10-02T19:06:04Z'
       - url: https://github.com/eclipse-threadx/rtos-docs-html
         latest_release: null
-      - url: https://github.com/eclipse-threadx/rtos-docs-asciidoc
-        latest_release:
-          tag_name: v6.5.1_rel
-          name: Eclipse ThreadX Documentation v6.5.1
-          url: https://github.com/eclipse-threadx/rtos-docs-asciidoc/releases/tag/v6.5.1_rel
-          published_at: '2026-06-30T20:54:33Z'
-      - url: https://github.com/eclipse-threadx/samplex
-        latest_release:
-          tag_name: v6.5.2.202603_rel
-          name: Eclipse ThreadX SampleX v.6.5.2.202603
-          url: https://github.com/eclipse-threadx/samplex/releases/tag/v6.5.2.202603_rel
-          published_at: '2026-10-02T19:19:00Z'
       - url: https://github.com/eclipse-threadx/levelx
         latest_release:
           tag_name: v6.5.2.202603_rel
           name: Eclipse ThreadX LevelX v6.5.2.202603
           url: https://github.com/eclipse-threadx/levelx/releases/tag/v6.5.2.202603_rel
           published_at: '2026-10-02T19:07:12Z'
+      - url: https://github.com/eclipse-threadx/filex
+        latest_release:
+          tag_name: v6.5.2.202603_rel
+          name: Eclipse ThreadX FileX v6.5.2.202603
+          url: https://github.com/eclipse-threadx/filex/releases/tag/v6.5.2.202603_rel
+          published_at: '2026-10-02T19:06:29Z'
+      - url: https://github.com/eclipse-threadx/zonex
+        latest_release:
+          tag_name: v0.1.0.202603_rel
+          name: Eclipse ThreadX ZoneX v0.1.0.202603
+          url: https://github.com/eclipse-threadx/zonex/releases/tag/v0.1.0.202603_rel
+          published_at: '2026-09-09T18:04:36Z'
+      - url: https://github.com/eclipse-threadx/samplex
+        latest_release:
+          tag_name: v6.5.2.202603_rel
+          name: Eclipse ThreadX SampleX v.6.5.2.202603
+          url: https://github.com/eclipse-threadx/samplex/releases/tag/v6.5.2.202603_rel
+          published_at: '2026-10-02T19:19:00Z'
       - url: https://github.com/eclipse-threadx/.eclipsefdn
         latest_release: null
       - url: https://github.com/eclipse-threadx/supported-platforms
@@ -1373,11 +1406,11 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-muto
       additional_repos:
-      - repo_url: https://github.com/eclipse-muto/messages
-      - repo_url: https://github.com/eclipse-muto/agent
       - repo_url: https://github.com/eclipse-muto/composer
-      - repo_url: https://github.com/eclipse-muto/muto
       - repo_url: https://github.com/eclipse-muto/core
+      - repo_url: https://github.com/eclipse-muto/muto
+      - repo_url: https://github.com/eclipse-muto/agent
+      - repo_url: https://github.com/eclipse-muto/messages
       - repo_url: https://github.com/eclipse-muto/.github
       - repo_url: https://github.com/eclipse-muto/.eclipsefdn
       - repo_url: https://github.com/eclipse-muto/docs
@@ -1391,15 +1424,15 @@ categories:
       - repo_url: https://github.com/eclipse-muto/liveui-vue
       - repo_url: https://github.com/eclipse-muto/liveui-samples
       repositories:
-      - url: https://github.com/eclipse-muto/messages
-        latest_release: null
-      - url: https://github.com/eclipse-muto/agent
-        latest_release: null
       - url: https://github.com/eclipse-muto/composer
+        latest_release: null
+      - url: https://github.com/eclipse-muto/core
         latest_release: null
       - url: https://github.com/eclipse-muto/muto
         latest_release: *id001
-      - url: https://github.com/eclipse-muto/core
+      - url: https://github.com/eclipse-muto/agent
+        latest_release: null
+      - url: https://github.com/eclipse-muto/messages
         latest_release: null
       - url: https://github.com/eclipse-muto/.github
         latest_release: null
@@ -1600,22 +1633,22 @@ categories:
       repo_url: https://github.com/eclipse-kuksa
       additional_repos:
       - repo_url: https://github.com/eclipse-kuksa/kuksa-android-companion
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-can-provider
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-common
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-incubation
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-actions
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-android-sdk
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-java-sdk
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-databroker
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-csv-provider
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-python-sdk
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-proto
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-rust-sdk
       - repo_url: https://github.com/eclipse-kuksa/.github
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-databroker
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-java-sdk
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-android-sdk
       - repo_url: https://github.com/eclipse-kuksa/kuksa-perf
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-proto
       - repo_url: https://github.com/eclipse-kuksa/.eclipsefdn
-      - repo_url: https://github.com/eclipse-kuksa/kuksa-viss
       - repo_url: https://github.com/eclipse-kuksa/kuksa-mock-provider
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-common
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-python-sdk
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-incubation
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-rust-sdk
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-can-provider
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-actions
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-csv-provider
+      - repo_url: https://github.com/eclipse-kuksa/kuksa-viss
       - repo_url: https://github.com/eclipse-kuksa/kuksa-website
       - repo_url: https://github.com/eclipse-kuksa/kuksa-someip-provider
       - repo_url: https://github.com/eclipse-kuksa/kuksa-gps-provider
@@ -1634,83 +1667,39 @@ categories:
           name: release/v0.1.3
           url: https://github.com/eclipse-kuksa/kuksa-android-companion/releases/tag/release/v0.1.3
           published_at: '2024-02-16T06:14:30Z'
-      - url: https://github.com/eclipse-kuksa/kuksa-can-provider
+      - url: https://github.com/eclipse-kuksa/.github
+        latest_release: null
+      - url: https://github.com/eclipse-kuksa/kuksa-databroker
         latest_release:
-          tag_name: 0.5.0
-          name: KUKSA CAN Provider 0.5.0 Release
-          url: https://github.com/eclipse-kuksa/kuksa-can-provider/releases/tag/0.5.0
-          published_at: '2026-08-29T12:47:09Z'
-      - url: https://github.com/eclipse-kuksa/kuksa-common
-        latest_release:
-          tag_name: v1.0
-          name: v1.0
-          url: https://github.com/eclipse-kuksa/kuksa-common/releases/tag/v1.0
-          published_at: null
-      - url: https://github.com/eclipse-kuksa/kuksa-incubation
-        latest_release:
-          tag_name: 0.4.0
-          name: Kuksa Incubation 0.4.0
-          url: https://github.com/eclipse-kuksa/kuksa-incubation/releases/tag/0.4.0
-          published_at: '2024-03-08T10:17:00Z'
-      - url: https://github.com/eclipse-kuksa/kuksa-actions
-        latest_release:
-          tag_name: '5.1'
-          name: '5.1'
-          url: https://github.com/eclipse-kuksa/kuksa-actions/releases/tag/5.1
-          published_at: null
-      - url: https://github.com/eclipse-kuksa/kuksa-android-sdk
-        latest_release:
-          tag_name: release/v0.2.3
-          name: release/v0.2.3
-          url: https://github.com/eclipse-kuksa/kuksa-android-sdk/releases/tag/release/v0.2.3
-          published_at: '2026-09-24T12:45:47Z'
+          tag_name: 0.7.2
+          name: KUKSA Databroker 0.7.2
+          url: https://github.com/eclipse-kuksa/kuksa-databroker/releases/tag/0.7.2
+          published_at: '2026-11-17T17:41:56Z'
       - url: https://github.com/eclipse-kuksa/kuksa-java-sdk
         latest_release:
           tag_name: release/v0.4.1
           name: release/v0.4.1
           url: https://github.com/eclipse-kuksa/kuksa-java-sdk/releases/tag/release/v0.4.1
           published_at: '2026-09-21T12:15:19Z'
-      - url: https://github.com/eclipse-kuksa/kuksa-databroker
+      - url: https://github.com/eclipse-kuksa/kuksa-android-sdk
         latest_release:
-          tag_name: 0.7.1
-          name: KUKSA Databroker 0.7.1
-          url: https://github.com/eclipse-kuksa/kuksa-databroker/releases/tag/0.7.1
-          published_at: '2026-08-26T10:22:25Z'
-      - url: https://github.com/eclipse-kuksa/kuksa-csv-provider
-        latest_release:
-          tag_name: 0.4.7
-          name: 0.4.7
-          url: https://github.com/eclipse-kuksa/kuksa-csv-provider/releases/tag/0.4.7
-          published_at: '2026-09-01T16:10:12Z'
-      - url: https://github.com/eclipse-kuksa/kuksa-python-sdk
-        latest_release:
-          tag_name: 0.6.0
-          name: KUKSA Python SDK 0.6.0
-          url: https://github.com/eclipse-kuksa/kuksa-python-sdk/releases/tag/0.6.0
-          published_at: '2026-08-26T13:33:19Z'
-      - url: https://github.com/eclipse-kuksa/kuksa-proto
-        latest_release:
-          tag_name: v2
-          name: v2
-          url: https://github.com/eclipse-kuksa/kuksa-proto/releases/tag/v2
-          published_at: null
-      - url: https://github.com/eclipse-kuksa/kuksa-rust-sdk
-        latest_release:
-          tag_name: 0.2.2
-          name: KUKSA Rust SDK 0.2.2
-          url: https://github.com/eclipse-kuksa/kuksa-rust-sdk/releases/tag/0.2.2
-          published_at: '2026-04-01T15:34:51Z'
-      - url: https://github.com/eclipse-kuksa/.github
-        latest_release: null
+          tag_name: release/v0.2.3
+          name: release/v0.2.3
+          url: https://github.com/eclipse-kuksa/kuksa-android-sdk/releases/tag/release/v0.2.3
+          published_at: '2026-09-24T12:45:47Z'
       - url: https://github.com/eclipse-kuksa/kuksa-perf
         latest_release:
           tag_name: 0.3.2
           name: Eclipse Kuksa databroker-perf 0.3.2
           url: https://github.com/eclipse-kuksa/kuksa-perf/releases/tag/0.3.2
           published_at: '2024-12-12T10:08:40Z'
+      - url: https://github.com/eclipse-kuksa/kuksa-proto
+        latest_release:
+          tag_name: v2
+          name: v2
+          url: https://github.com/eclipse-kuksa/kuksa-proto/releases/tag/v2
+          published_at: null
       - url: https://github.com/eclipse-kuksa/.eclipsefdn
-        latest_release: null
-      - url: https://github.com/eclipse-kuksa/kuksa-viss
         latest_release: null
       - url: https://github.com/eclipse-kuksa/kuksa-mock-provider
         latest_release:
@@ -1718,6 +1707,50 @@ categories:
           name: KUKSA Mock Provider 0.4.1 Release
           url: https://github.com/eclipse-kuksa/kuksa-mock-provider/releases/tag/0.4.1
           published_at: '2024-11-27T10:26:15Z'
+      - url: https://github.com/eclipse-kuksa/kuksa-common
+        latest_release:
+          tag_name: v1.0
+          name: v1.0
+          url: https://github.com/eclipse-kuksa/kuksa-common/releases/tag/v1.0
+          published_at: null
+      - url: https://github.com/eclipse-kuksa/kuksa-python-sdk
+        latest_release:
+          tag_name: 0.6.0
+          name: KUKSA Python SDK 0.6.0
+          url: https://github.com/eclipse-kuksa/kuksa-python-sdk/releases/tag/0.6.0
+          published_at: '2026-08-26T13:33:19Z'
+      - url: https://github.com/eclipse-kuksa/kuksa-incubation
+        latest_release:
+          tag_name: 0.4.0
+          name: Kuksa Incubation 0.4.0
+          url: https://github.com/eclipse-kuksa/kuksa-incubation/releases/tag/0.4.0
+          published_at: '2024-03-08T10:17:00Z'
+      - url: https://github.com/eclipse-kuksa/kuksa-rust-sdk
+        latest_release:
+          tag_name: 0.2.2
+          name: KUKSA Rust SDK 0.2.2
+          url: https://github.com/eclipse-kuksa/kuksa-rust-sdk/releases/tag/0.2.2
+          published_at: '2026-04-01T15:34:51Z'
+      - url: https://github.com/eclipse-kuksa/kuksa-can-provider
+        latest_release:
+          tag_name: 0.5.1
+          name: 0.5.1
+          url: https://github.com/eclipse-kuksa/kuksa-can-provider/releases/tag/0.5.1
+          published_at: '2026-10-28T08:03:27Z'
+      - url: https://github.com/eclipse-kuksa/kuksa-actions
+        latest_release:
+          tag_name: '5.1'
+          name: '5.1'
+          url: https://github.com/eclipse-kuksa/kuksa-actions/releases/tag/5.1
+          published_at: null
+      - url: https://github.com/eclipse-kuksa/kuksa-csv-provider
+        latest_release:
+          tag_name: 0.4.7
+          name: 0.4.7
+          url: https://github.com/eclipse-kuksa/kuksa-csv-provider/releases/tag/0.4.7
+          published_at: '2026-09-01T16:10:12Z'
+      - url: https://github.com/eclipse-kuksa/kuksa-viss
+        latest_release: null
       - url: https://github.com/eclipse-kuksa/kuksa-website
         latest_release: null
       - url: https://github.com/eclipse-kuksa/kuksa-someip-provider
@@ -1822,31 +1855,31 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-zenoh
       additional_repos:
-      - repo_url: https://github.com/eclipse-zenoh/zenoh
-      - repo_url: https://github.com/eclipse-zenoh/ci
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-c
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-ts
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-dds
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-python
       - repo_url: https://github.com/eclipse-zenoh/zenoh-flat-jni
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-python
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-cpp
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-ts
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-pico
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-mqtt
       - repo_url: https://github.com/eclipse-zenoh/zenoh-backend-filesystem
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-webserver
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds
       - repo_url: https://github.com/eclipse-zenoh/zenoh-backend-rocksdb
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-c
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-dissector
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-backend-influxdb
+      - repo_url: https://github.com/eclipse-zenoh/zenoh
       - repo_url: https://github.com/eclipse-zenoh/zenoh-backend-s3
       - repo_url: https://github.com/eclipse-zenoh/zenoh-java
       - repo_url: https://github.com/eclipse-zenoh/zenoh-kotlin
       - repo_url: https://github.com/eclipse-zenoh/zenoh-flat
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-mqtt
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-backend-influxdb
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-webserver
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-cpp
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-pico
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-dissector
+      - repo_url: https://github.com/eclipse-zenoh/ci
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-nostd
+      - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-dds
       - repo_url: https://github.com/eclipse-zenoh/homebrew-zenoh
       - repo_url: https://github.com/eclipse-zenoh/zenoh-go
       - repo_url: https://github.com/eclipse-zenoh/zenoh-labs
       - repo_url: https://github.com/eclipse-zenoh/.eclipsefdn
-      - repo_url: https://github.com/eclipse-zenoh/zenoh-nostd
       - repo_url: https://github.com/eclipse-zenoh/zenoh-demos
       - repo_url: https://github.com/eclipse-zenoh/roadmap
       - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-ros1
@@ -1855,133 +1888,115 @@ categories:
       - repo_url: https://github.com/eclipse-zenoh/zenoh-plugin-zenoh-flow
       - repo_url: https://github.com/eclipse-zenoh/zenoh-backend-sql
       repositories:
-      - url: https://github.com/eclipse-zenoh/zenoh
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh/releases/tag/1.10.1
-          published_at: '2026-09-07T11:55:18Z'
-      - url: https://github.com/eclipse-zenoh/ci
-        latest_release: null
-      - url: https://github.com/eclipse-zenoh/zenoh-c
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-c/releases/tag/1.10.1
-          published_at: '2026-09-07T16:14:01Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-ts
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-ts/releases/tag/1.10.1
-          published_at: '2026-09-07T15:25:05Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-plugin-dds
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-plugin-dds/releases/tag/1.10.1
-          published_at: '2026-09-07T15:20:50Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-python
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-python/releases/tag/1.10.1
-          published_at: '2026-09-07T15:25:28Z'
       - url: https://github.com/eclipse-zenoh/zenoh-flat-jni
         latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-flat-jni/releases/tag/1.10.1
-          published_at: '2026-09-07T13:49:17Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-flat-jni/releases/tag/1.10.2
+          published_at: '2026-10-28T11:47:44Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-python
         latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds/releases/tag/1.10.1
-          published_at: '2026-09-07T15:21:47Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-backend-filesystem
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-backend-filesystem/releases/tag/1.10.1
-          published_at: '2026-09-07T15:31:16Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-backend-rocksdb
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-backend-rocksdb/releases/tag/1.10.1
-          published_at: '2026-09-07T15:32:39Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-backend-s3
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-backend-s3/releases/tag/1.10.1
-          published_at: '2026-09-07T15:20:58Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-java
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-java/releases/tag/1.10.1
-          published_at: '2026-09-07T15:08:08Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-kotlin
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-kotlin/releases/tag/1.10.1
-          published_at: '2026-09-07T15:09:11Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-flat
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-flat/releases/tag/1.10.1
-          published_at: '2026-09-07T12:51:54Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-plugin-mqtt
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-plugin-mqtt/releases/tag/1.10.1
-          published_at: '2026-09-07T15:21:56Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-backend-influxdb
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-backend-influxdb/releases/tag/1.10.1
-          published_at: '2026-09-07T15:17:52Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-plugin-webserver
-        latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-plugin-webserver/releases/tag/1.10.1
-          published_at: '2026-09-07T15:16:32Z'
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-python/releases/tag/1.10.2
+          published_at: '2026-10-28T12:32:24Z'
       - url: https://github.com/eclipse-zenoh/zenoh-cpp
         latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-cpp/releases/tag/1.10.1
-          published_at: '2026-09-07T16:19:46Z'
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-cpp/releases/tag/1.10.2
+          published_at: '2026-10-28T14:32:57Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-ts
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-ts/releases/tag/1.10.2
+          published_at: '2026-10-28T12:27:43Z'
       - url: https://github.com/eclipse-zenoh/zenoh-pico
         latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-pico/releases/tag/1.10.1
-          published_at: '2026-09-07T12:08:00Z'
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-pico/releases/tag/1.10.2
+          published_at: '2026-10-28T10:26:09Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-plugin-mqtt
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-plugin-mqtt/releases/tag/1.10.2
+          published_at: '2026-10-28T12:20:14Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-backend-filesystem
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-backend-filesystem/releases/tag/1.10.2
+          published_at: '2026-10-28T12:25:28Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-plugin-webserver
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-plugin-webserver/releases/tag/1.10.2
+          published_at: '2026-10-28T12:19:05Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds/releases/tag/1.10.2
+          published_at: '2026-10-28T12:20:45Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-backend-rocksdb
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-backend-rocksdb/releases/tag/1.10.2
+          published_at: '2026-10-28T12:26:11Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-c
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-c/releases/tag/1.10.2
+          published_at: '2026-10-28T13:58:30Z'
       - url: https://github.com/eclipse-zenoh/zenoh-dissector
         latest_release:
-          tag_name: 1.10.1
-          name: 1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-dissector/releases/tag/1.10.1
-          published_at: '2026-09-07T15:25:06Z'
-      - url: https://github.com/eclipse-zenoh/homebrew-zenoh
-        latest_release: null
-      - url: https://github.com/eclipse-zenoh/zenoh-go
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-dissector/releases/tag/1.10.2
+          published_at: '2026-10-28T12:18:12Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-backend-influxdb
         latest_release:
-          tag_name: v1.10.1
-          name: v1.10.1
-          url: https://github.com/eclipse-zenoh/zenoh-go/releases/tag/v1.10.1
-          published_at: '2026-09-07T16:17:21Z'
-      - url: https://github.com/eclipse-zenoh/zenoh-labs
-        latest_release: null
-      - url: https://github.com/eclipse-zenoh/.eclipsefdn
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-backend-influxdb/releases/tag/1.10.2
+          published_at: '2026-10-28T12:11:20Z'
+      - url: https://github.com/eclipse-zenoh/zenoh
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh/releases/tag/1.10.2
+          published_at: '2026-10-28T08:21:05Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-backend-s3
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-backend-s3/releases/tag/1.10.2
+          published_at: '2026-10-28T12:19:13Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-java
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-java/releases/tag/1.10.2
+          published_at: '2026-10-28T12:33:13Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-kotlin
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-kotlin/releases/tag/1.10.2
+          published_at: '2026-10-28T12:34:22Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-flat
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-flat/releases/tag/1.10.2
+          published_at: '2026-10-28T10:34:52Z'
+      - url: https://github.com/eclipse-zenoh/ci
         latest_release: null
       - url: https://github.com/eclipse-zenoh/zenoh-nostd
         latest_release:
@@ -1989,6 +2004,24 @@ categories:
           name: zenoh-nostd-0.2.0
           url: https://github.com/eclipse-zenoh/zenoh-nostd/releases/tag/0.2.0
           published_at: '2026-06-26T09:15:19Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-plugin-dds
+        latest_release:
+          tag_name: 1.10.2
+          name: 1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-plugin-dds/releases/tag/1.10.2
+          published_at: '2026-10-28T12:22:21Z'
+      - url: https://github.com/eclipse-zenoh/homebrew-zenoh
+        latest_release: null
+      - url: https://github.com/eclipse-zenoh/zenoh-go
+        latest_release:
+          tag_name: v1.10.2
+          name: v1.10.2
+          url: https://github.com/eclipse-zenoh/zenoh-go/releases/tag/v1.10.2
+          published_at: '2026-10-28T14:33:34Z'
+      - url: https://github.com/eclipse-zenoh/zenoh-labs
+        latest_release: null
+      - url: https://github.com/eclipse-zenoh/.eclipsefdn
+        latest_release: null
       - url: https://github.com/eclipse-zenoh/zenoh-demos
         latest_release:
           tag_name: zenoh-flow-v0.3.0
@@ -2078,33 +2111,42 @@ categories:
       project: Regular
       repo_url: https://github.com/eclipse-iceoryx
       additional_repos:
-      - repo_url: https://github.com/eclipse-iceoryx/iceoryx2
-      - repo_url: https://github.com/eclipse-iceoryx/.github
       - repo_url: https://github.com/eclipse-iceoryx/meta-iceoryx2
+      - repo_url: https://github.com/eclipse-iceoryx/iceoryx2
       - repo_url: https://github.com/eclipse-iceoryx/.eclipsefdn
+      - repo_url: https://github.com/eclipse-iceoryx/iceoryx-rs
+      - repo_url: https://github.com/eclipse-iceoryx/iceoryx2-go
+      - repo_url: https://github.com/eclipse-iceoryx/.github
       - repo_url: https://github.com/eclipse-iceoryx/iceoryx
       - repo_url: https://github.com/eclipse-iceoryx/iceoryx-web
       - repo_url: https://github.com/eclipse-iceoryx/iceoryx2-csharp
       - repo_url: https://github.com/eclipse-iceoryx/iceoryx-gateway-dds
       - repo_url: https://github.com/eclipse-iceoryx/iceoryx-project-template
-      - repo_url: https://github.com/eclipse-iceoryx/iceoryx-rs
       - repo_url: https://github.com/eclipse-iceoryx/iceoryx-automotive-soa
       repositories:
-      - url: https://github.com/eclipse-iceoryx/iceoryx2
-        latest_release:
-          tag_name: v0.10.0
-          name: v0.10.0
-          url: https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.10.0
-          published_at: '2026-09-18T16:52:31Z'
-      - url: https://github.com/eclipse-iceoryx/.github
-        latest_release: null
       - url: https://github.com/eclipse-iceoryx/meta-iceoryx2
         latest_release:
-          tag_name: v0.10.0
-          name: v0.10.0
-          url: https://github.com/eclipse-iceoryx/meta-iceoryx2/releases/tag/v0.10.0
+          tag_name: v0.10.1
+          name: v0.10.1
+          url: https://github.com/eclipse-iceoryx/meta-iceoryx2/releases/tag/v0.10.1
           published_at: null
+      - url: https://github.com/eclipse-iceoryx/iceoryx2
+        latest_release:
+          tag_name: v0.10.1
+          name: v0.10.1
+          url: https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.10.1
+          published_at: '2026-11-20T20:27:41Z'
       - url: https://github.com/eclipse-iceoryx/.eclipsefdn
+        latest_release: null
+      - url: https://github.com/eclipse-iceoryx/iceoryx-rs
+        latest_release:
+          tag_name: v0.1.0
+          name: v0.1.0
+          url: https://github.com/eclipse-iceoryx/iceoryx-rs/releases/tag/v0.1.0
+          published_at: '2022-06-30T23:27:06Z'
+      - url: https://github.com/eclipse-iceoryx/iceoryx2-go
+        latest_release: null
+      - url: https://github.com/eclipse-iceoryx/.github
         latest_release: null
       - url: https://github.com/eclipse-iceoryx/iceoryx
         latest_release:
@@ -2120,12 +2162,6 @@ categories:
         latest_release: null
       - url: https://github.com/eclipse-iceoryx/iceoryx-project-template
         latest_release: null
-      - url: https://github.com/eclipse-iceoryx/iceoryx-rs
-        latest_release:
-          tag_name: v0.1.0
-          name: v0.1.0
-          url: https://github.com/eclipse-iceoryx/iceoryx-rs/releases/tag/v0.1.0
-          published_at: '2022-06-30T23:27:06Z'
       - url: https://github.com/eclipse-iceoryx/iceoryx-automotive-soa
         latest_release: null
       logo: iceoryx-Logo-01.png
@@ -2139,21 +2175,21 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-uprotocol
       additional_repos:
+      - repo_url: https://github.com/eclipse-uprotocol/up-transport-vsomeip-rust
       - repo_url: https://github.com/eclipse-uprotocol/up-rust
-      - repo_url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-rust
+      - repo_url: https://github.com/eclipse-uprotocol/up-spec
       - repo_url: https://github.com/eclipse-uprotocol/up-subscription-rust
+      - repo_url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-rust
+      - repo_url: https://github.com/eclipse-uprotocol/ci-cd
       - repo_url: https://github.com/eclipse-uprotocol/up-streamer-rust
       - repo_url: https://github.com/eclipse-uprotocol/up-java
-      - repo_url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-java
       - repo_url: https://github.com/eclipse-uprotocol/up-cpp
-      - repo_url: https://github.com/eclipse-uprotocol/ci-cd
-      - repo_url: https://github.com/eclipse-uprotocol/up-transport-zenoh-rust
+      - repo_url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-java
       - repo_url: https://github.com/eclipse-uprotocol/up-transport-zenoh-cpp
       - repo_url: https://github.com/eclipse-uprotocol/up-transport-vsomeip-cpp
       - repo_url: https://github.com/eclipse-uprotocol/up-zenoh-example-cpp
-      - repo_url: https://github.com/eclipse-uprotocol/up-spec
+      - repo_url: https://github.com/eclipse-uprotocol/up-transport-zenoh-rust
       - repo_url: https://github.com/eclipse-uprotocol/.eclipsefdn
-      - repo_url: https://github.com/eclipse-uprotocol/up-transport-vsomeip-rust
       - repo_url: https://github.com/eclipse-uprotocol/up-kotlin
       - repo_url: https://github.com/eclipse-uprotocol/up-python
       - repo_url: https://github.com/eclipse-uprotocol/up-transport-android-java
@@ -2182,24 +2218,38 @@ categories:
       - repo_url: https://github.com/eclipse-uprotocol/manifests
       - repo_url: https://github.com/eclipse-uprotocol/up-experiments
       repositories:
+      - url: https://github.com/eclipse-uprotocol/up-transport-vsomeip-rust
+        latest_release:
+          tag_name: v0.6.0
+          name: v0.6.0
+          url: https://github.com/eclipse-uprotocol/up-transport-vsomeip-rust/releases/tag/v0.6.0
+          published_at: '2026-08-12T17:18:46Z'
       - url: https://github.com/eclipse-uprotocol/up-rust
         latest_release:
           tag_name: v0.9.0
           name: v0.9.0
           url: https://github.com/eclipse-uprotocol/up-rust/releases/tag/v0.9.0
           published_at: '2025-11-12T13:58:02Z'
-      - url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-rust
+      - url: https://github.com/eclipse-uprotocol/up-spec
         latest_release:
-          tag_name: v0.4.0
-          name: v0.4.0
-          url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-rust/releases/tag/v0.4.0
-          published_at: '2025-11-13T06:40:24Z'
+          tag_name: v1.6.0-alpha.7
+          name: v1.6.0-alpha.7
+          url: https://github.com/eclipse-uprotocol/up-spec/releases/tag/v1.6.0-alpha.7
+          published_at: '2025-10-23T13:36:29Z'
       - url: https://github.com/eclipse-uprotocol/up-subscription-rust
         latest_release:
           tag_name: v0.1.0
           name: ''
           url: https://github.com/eclipse-uprotocol/up-subscription-rust/releases/tag/v0.1.0
           published_at: '2024-07-30T14:38:11Z'
+      - url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-rust
+        latest_release:
+          tag_name: v0.4.0
+          name: v0.4.0
+          url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-rust/releases/tag/v0.4.0
+          published_at: '2025-11-13T06:40:24Z'
+      - url: https://github.com/eclipse-uprotocol/ci-cd
+        latest_release: null
       - url: https://github.com/eclipse-uprotocol/up-streamer-rust
         latest_release:
           tag_name: v0.1.0
@@ -2212,22 +2262,14 @@ categories:
           name: v3.0.0
           url: https://github.com/eclipse-uprotocol/up-java/releases/tag/v3.0.0
           published_at: '2025-10-24T16:56:29Z'
-      - url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-java
-        latest_release: null
       - url: https://github.com/eclipse-uprotocol/up-cpp
         latest_release:
           tag_name: v1.0.1
           name: v1.0.1
           url: https://github.com/eclipse-uprotocol/up-cpp/releases/tag/v1.0.1
           published_at: '2024-08-16T00:58:31Z'
-      - url: https://github.com/eclipse-uprotocol/ci-cd
+      - url: https://github.com/eclipse-uprotocol/up-transport-mqtt5-java
         latest_release: null
-      - url: https://github.com/eclipse-uprotocol/up-transport-zenoh-rust
-        latest_release:
-          tag_name: v0.9.1
-          name: v0.9.1
-          url: https://github.com/eclipse-uprotocol/up-transport-zenoh-rust/releases/tag/v0.9.1
-          published_at: '2026-08-13T11:35:38Z'
       - url: https://github.com/eclipse-uprotocol/up-transport-zenoh-cpp
         latest_release:
           tag_name: v1.0.0-rc3
@@ -2246,20 +2288,14 @@ categories:
           name: v0.1.0-dev
           url: https://github.com/eclipse-uprotocol/up-zenoh-example-cpp/releases/tag/v0.1.0-dev
           published_at: '2024-04-22T15:45:08Z'
-      - url: https://github.com/eclipse-uprotocol/up-spec
+      - url: https://github.com/eclipse-uprotocol/up-transport-zenoh-rust
         latest_release:
-          tag_name: v1.6.0-alpha.7
-          name: v1.6.0-alpha.7
-          url: https://github.com/eclipse-uprotocol/up-spec/releases/tag/v1.6.0-alpha.7
-          published_at: '2025-10-23T13:36:29Z'
+          tag_name: v0.9.1
+          name: v0.9.1
+          url: https://github.com/eclipse-uprotocol/up-transport-zenoh-rust/releases/tag/v0.9.1
+          published_at: '2026-08-13T11:35:38Z'
       - url: https://github.com/eclipse-uprotocol/.eclipsefdn
         latest_release: null
-      - url: https://github.com/eclipse-uprotocol/up-transport-vsomeip-rust
-        latest_release:
-          tag_name: v0.6.0
-          name: v0.6.0
-          url: https://github.com/eclipse-uprotocol/up-transport-vsomeip-rust/releases/tag/v0.6.0
-          published_at: '2026-08-12T17:18:46Z'
       - url: https://github.com/eclipse-uprotocol/up-kotlin
         latest_release: null
       - url: https://github.com/eclipse-uprotocol/up-python
@@ -2339,57 +2375,67 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-opensovd
       additional_repos:
-      - repo_url: https://github.com/eclipse-opensovd/opensovd-core
       - repo_url: https://github.com/eclipse-opensovd/classic-diagnostic-adapter
-      - repo_url: https://github.com/eclipse-opensovd/opensovd
-      - repo_url: https://github.com/eclipse-opensovd/mbedtls-rs
-      - repo_url: https://github.com/eclipse-opensovd/odx-converter
       - repo_url: https://github.com/eclipse-opensovd/fault-lib
+      - repo_url: https://github.com/eclipse-opensovd/opensovd-core
       - repo_url: https://github.com/eclipse-opensovd/mdd-ui
-      - repo_url: https://github.com/eclipse-opensovd/.eclipsefdn
-      - repo_url: https://github.com/eclipse-opensovd/dlt-tracing-lib
-      - repo_url: https://github.com/eclipse-opensovd/demo
       - repo_url: https://github.com/eclipse-opensovd/cicd-workflows
+      - repo_url: https://github.com/eclipse-opensovd/dlt-tracing-lib
+      - repo_url: https://github.com/eclipse-opensovd/mbedtls-rs
+      - repo_url: https://github.com/eclipse-opensovd/cand-relay
+      - repo_url: https://github.com/eclipse-opensovd/opensovd
+      - repo_url: https://github.com/eclipse-opensovd/.eclipsefdn
       - repo_url: https://github.com/eclipse-opensovd/.github
+      - repo_url: https://github.com/eclipse-opensovd/cda-addons
+      - repo_url: https://github.com/eclipse-opensovd/odx-converter
+      - repo_url: https://github.com/eclipse-opensovd/demo
       - repo_url: https://github.com/eclipse-opensovd/uds2sovd-proxy
       - repo_url: https://github.com/eclipse-opensovd/cpp-bindings
       - repo_url: https://github.com/eclipse-opensovd/website
       repositories:
+      - url: https://github.com/eclipse-opensovd/classic-diagnostic-adapter
+        latest_release:
+          tag_name: v0.1.0
+          name: v0.1.0
+          url: https://github.com/eclipse-opensovd/classic-diagnostic-adapter/releases/tag/v0.1.0
+          published_at: null
+      - url: https://github.com/eclipse-opensovd/fault-lib
+        latest_release: null
       - url: https://github.com/eclipse-opensovd/opensovd-core
         latest_release:
           tag_name: latest
           name: latest
           url: https://github.com/eclipse-opensovd/opensovd-core/releases/tag/latest
-          published_at: '2026-10-15T05:11:57Z'
-      - url: https://github.com/eclipse-opensovd/classic-diagnostic-adapter
-        latest_release: null
-      - url: https://github.com/eclipse-opensovd/opensovd
-        latest_release: null
-      - url: https://github.com/eclipse-opensovd/mbedtls-rs
-        latest_release: null
-      - url: https://github.com/eclipse-opensovd/odx-converter
-        latest_release: null
-      - url: https://github.com/eclipse-opensovd/fault-lib
-        latest_release: null
+          published_at: '2026-12-10T11:30:16Z'
       - url: https://github.com/eclipse-opensovd/mdd-ui
         latest_release:
-          tag_name: v1.0.0
-          name: MDD UI v1.0.0
-          url: https://github.com/eclipse-opensovd/mdd-ui/releases/tag/v1.0.0
-          published_at: '2026-06-15T08:51:32Z'
-      - url: https://github.com/eclipse-opensovd/.eclipsefdn
+          tag_name: v1.1.0
+          name: MDD UI v1.1.0
+          url: https://github.com/eclipse-opensovd/mdd-ui/releases/tag/v1.1.0
+          published_at: '2026-11-24T14:05:38Z'
+      - url: https://github.com/eclipse-opensovd/cicd-workflows
         latest_release: null
       - url: https://github.com/eclipse-opensovd/dlt-tracing-lib
         latest_release:
-          tag_name: v0.2.0
-          name: v0.2.0
-          url: https://github.com/eclipse-opensovd/dlt-tracing-lib/releases/tag/v0.2.0
-          published_at: '2026-08-26T08:06:20Z'
-      - url: https://github.com/eclipse-opensovd/demo
+          tag_name: v0.2.2
+          name: v0.2.2
+          url: https://github.com/eclipse-opensovd/dlt-tracing-lib/releases/tag/v0.2.2
+          published_at: '2026-12-03T10:21:38Z'
+      - url: https://github.com/eclipse-opensovd/mbedtls-rs
         latest_release: null
-      - url: https://github.com/eclipse-opensovd/cicd-workflows
+      - url: https://github.com/eclipse-opensovd/cand-relay
+        latest_release: null
+      - url: https://github.com/eclipse-opensovd/opensovd
+        latest_release: null
+      - url: https://github.com/eclipse-opensovd/.eclipsefdn
         latest_release: null
       - url: https://github.com/eclipse-opensovd/.github
+        latest_release: null
+      - url: https://github.com/eclipse-opensovd/cda-addons
+        latest_release: null
+      - url: https://github.com/eclipse-opensovd/odx-converter
+        latest_release: null
+      - url: https://github.com/eclipse-opensovd/demo
         latest_release: null
       - url: https://github.com/eclipse-opensovd/uds2sovd-proxy
         latest_release: null
@@ -2450,14 +2496,13 @@ categories:
       repo_url: https://github.com/eclipse-pullpiri
       additional_repos:
       - repo_url: https://github.com/eclipse-pullpiri/vel
-      - repo_url: https://github.com/eclipse-pullpiri/.eclipsefdn
       - repo_url: https://github.com/eclipse-pullpiri/pullpiri
+      - repo_url: https://github.com/eclipse-pullpiri/pullpiri-examples
+      - repo_url: https://github.com/eclipse-pullpiri/.eclipsefdn
       - repo_url: https://github.com/eclipse-pullpiri/pullpiri-dashboard
       - repo_url: https://github.com/eclipse-pullpiri/.github
       repositories:
       - url: https://github.com/eclipse-pullpiri/vel
-        latest_release: null
-      - url: https://github.com/eclipse-pullpiri/.eclipsefdn
         latest_release: null
       - url: https://github.com/eclipse-pullpiri/pullpiri
         latest_release:
@@ -2465,6 +2510,10 @@ categories:
           name: v0.8.0
           url: https://github.com/eclipse-pullpiri/pullpiri/releases/tag/v0.8.0
           published_at: '2026-09-14T06:53:54Z'
+      - url: https://github.com/eclipse-pullpiri/pullpiri-examples
+        latest_release: null
+      - url: https://github.com/eclipse-pullpiri/.eclipsefdn
+        latest_release: null
       - url: https://github.com/eclipse-pullpiri/pullpiri-dashboard
         latest_release:
           tag_name: v26.09.14
@@ -2482,32 +2531,32 @@ categories:
       project: Regular
       repo_url: https://github.com/eclipse-ankaios
       additional_repos:
-      - repo_url: https://github.com/eclipse-ankaios/ank-sdk-python
       - repo_url: https://github.com/eclipse-ankaios/ankaios
       - repo_url: https://github.com/eclipse-ankaios/ank-sdk-rust
+      - repo_url: https://github.com/eclipse-ankaios/ank-sdk-python
       - repo_url: https://github.com/eclipse-ankaios/meta-ankaios
       - repo_url: https://github.com/eclipse-ankaios/ankaios-yocto-demo
       - repo_url: https://github.com/eclipse-ankaios/.eclipsefdn
       - repo_url: https://github.com/eclipse-ankaios/.github
       repositories:
-      - url: https://github.com/eclipse-ankaios/ank-sdk-python
-        latest_release:
-          tag_name: v1.0.1
-          name: v1.0.1
-          url: https://github.com/eclipse-ankaios/ank-sdk-python/releases/tag/v1.0.1
-          published_at: '2026-03-13T09:43:58Z'
       - url: https://github.com/eclipse-ankaios/ankaios
         latest_release:
-          tag_name: v1.0.4
-          name: v1.0.4
-          url: https://github.com/eclipse-ankaios/ankaios/releases/tag/v1.0.4
-          published_at: '2026-09-17T09:07:30Z'
+          tag_name: v1.1.0
+          name: v1.1.0
+          url: https://github.com/eclipse-ankaios/ankaios/releases/tag/v1.1.0
+          published_at: '2026-10-22T12:13:04Z'
       - url: https://github.com/eclipse-ankaios/ank-sdk-rust
         latest_release:
-          tag_name: v1.0.1
-          name: v1.0.1
-          url: https://github.com/eclipse-ankaios/ank-sdk-rust/releases/tag/v1.0.1
-          published_at: '2026-03-13T09:43:30Z'
+          tag_name: v1.1.1
+          name: v1.1.1
+          url: https://github.com/eclipse-ankaios/ank-sdk-rust/releases/tag/v1.1.1
+          published_at: '2026-10-27T13:16:25Z'
+      - url: https://github.com/eclipse-ankaios/ank-sdk-python
+        latest_release:
+          tag_name: v1.1.0
+          name: v1.1.0
+          url: https://github.com/eclipse-ankaios/ank-sdk-python/releases/tag/v1.1.0
+          published_at: '2026-10-28T07:21:39Z'
       - url: https://github.com/eclipse-ankaios/meta-ankaios
         latest_release: null
       - url: https://github.com/eclipse-ankaios/ankaios-yocto-demo
@@ -2537,10 +2586,10 @@ categories:
       repositories:
       - url: https://github.com/eclipse-symphony/symphony
         latest_release:
-          tag_name: 0.49.4
-          name: Release 0.49.4
-          url: https://github.com/eclipse-symphony/symphony/releases/tag/0.49.4
-          published_at: '2026-07-24T20:14:43Z'
+          tag_name: 0.49.5
+          name: Release 0.49.5
+          url: https://github.com/eclipse-symphony/symphony/releases/tag/0.49.5
+          published_at: '2026-11-26T19:46:31Z'
       - url: https://github.com/eclipse-symphony/docs
         latest_release: null
       - url: https://github.com/eclipse-symphony/.eclipsefdn
@@ -2611,9 +2660,9 @@ categories:
       project: Incubating
       repo_url: https://github.com/eclipse-lmos
       additional_repos:
-      - repo_url: https://github.com/eclipse-lmos/lmos-operator
       - repo_url: https://github.com/eclipse-lmos/lmos-router
       - repo_url: https://github.com/eclipse-lmos/lmos-runtime
+      - repo_url: https://github.com/eclipse-lmos/lmos-operator
       - repo_url: https://github.com/eclipse-lmos/arc
       - repo_url: https://github.com/eclipse-lmos/website
       - repo_url: https://github.com/eclipse-lmos/.github
@@ -2627,12 +2676,6 @@ categories:
       - repo_url: https://github.com/eclipse-lmos/lmos-kotlin-sdk-template
       - repo_url: https://github.com/eclipse-lmos/lmos-cli
       repositories:
-      - url: https://github.com/eclipse-lmos/lmos-operator
-        latest_release:
-          tag_name: 0.11.0
-          name: 0.11.0
-          url: https://github.com/eclipse-lmos/lmos-operator/releases/tag/0.11.0
-          published_at: '2026-06-26T10:16:35Z'
       - url: https://github.com/eclipse-lmos/lmos-router
         latest_release:
           tag_name: 0.29.0
@@ -2645,12 +2688,18 @@ categories:
           name: 0.32.0
           url: https://github.com/eclipse-lmos/lmos-runtime/releases/tag/0.32.0
           published_at: '2026-08-10T08:34:09Z'
+      - url: https://github.com/eclipse-lmos/lmos-operator
+        latest_release:
+          tag_name: 0.11.0
+          name: 0.11.0
+          url: https://github.com/eclipse-lmos/lmos-operator/releases/tag/0.11.0
+          published_at: '2026-06-26T10:16:35Z'
       - url: https://github.com/eclipse-lmos/arc
         latest_release:
-          tag_name: 0.234.0
-          name: 0.234.0
-          url: https://github.com/eclipse-lmos/arc/releases/tag/0.234.0
-          published_at: '2026-09-02T06:37:53Z'
+          tag_name: 0.235.0
+          name: 0.235.0
+          url: https://github.com/eclipse-lmos/arc/releases/tag/0.235.0
+          published_at: '2026-11-10T13:42:43Z'
       - url: https://github.com/eclipse-lmos/website
         latest_release: null
       - url: https://github.com/eclipse-lmos/.github
@@ -2682,11 +2731,11 @@ categories:
       - url: https://github.com/eclipse-lmos/lmos-cli
         latest_release: null
       logo: lmos.png
-- name: Unmapped
+- name: Taxonomy
   subcategories:
-  - name: Misc
+  - name: Taxonomy
     items:
-    - name: 'Eclipse SDV-LVL '
+    - name: Eclipse SDV-LVL
       description: Just as the SAE Levels of Autonomy helped to level-set discussion
         on autonomous driving, the Eclipse SDV-LVL defines a common terminology/taxonomy
         for capabilities of SDV. In the field of highly...

@@ -449,8 +449,16 @@ def build_landscape_from_static(
     and only the file name is referenced in the YAML. Otherwise, full
     URLs or the placeholder value are used.
     """
-    # Prepare lookup of projects by name
-    projects_by_name: Dict[str, Dict[str, Any]] = {p.get("name"): p for p in projects}
+    # Prepare lookup of projects by name. Names are compared without
+    # surrounding/repeated whitespace and case: the API returns some names
+    # with a trailing space (e.g. "Eclipse SDV-LVL "), which YAML strips
+    # from the entries in static_categories.yml.
+    def name_key(name: Any) -> str:
+        return " ".join(str(name or "").split()).casefold()
+
+    projects_by_name: Dict[str, Dict[str, Any]] = {
+        name_key(p.get("name")): p for p in projects
+    }
     assigned: set[str] = set()
 
     # Ensure logo directory exists if specified
@@ -468,7 +476,7 @@ def build_landscape_from_static(
         item_counter[0] += 1
         vlog(f"{item_counter[0]}/{total_projects} [ITEM] Building item for \"{project.get('name')}\"")
         item: Dict[str, Any] = {
-            "name": project.get("name"),
+            "name": " ".join(str(project.get("name") or "").split()),
             "description": project.get("summary"),
             "homepage_url": project.get("url"),
         }
@@ -493,10 +501,10 @@ def build_landscape_from_static(
             sub_name: str = sub.get("name", "")
             new_sub: Dict[str, Any] = {"name": sub_name, "items": []}
             for proj_name in sub.get("items", []):
-                proj_data = projects_by_name.get(proj_name)
+                proj_data = projects_by_name.get(name_key(proj_name))
                 if proj_data:
                     new_sub["items"].append(build_item(proj_data))
-                    assigned.add(proj_name)
+                    assigned.add(name_key(proj_name))
             new_cat["subcategories"].append(new_sub)
         output_categories.append(new_cat)
 
@@ -504,7 +512,7 @@ def build_landscape_from_static(
     unassigned_items: List[Dict[str, Any]] = []
     for proj_name, proj_data in projects_by_name.items():
         if proj_name not in assigned:
-            vlog(f"{item_counter[0] + 1}/{total_projects} [UNMAPPED] Project \"{proj_name}\" not in static categories, adding to Unmapped/Misc")
+            vlog(f"{item_counter[0] + 1}/{total_projects} [UNMAPPED] Project \"{proj_data.get('name')}\" not in static categories, adding to Unmapped/Misc")
             unassigned_items.append(build_item(proj_data))
 
     if unassigned_items:

@@ -14,8 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pptx:
+    if: github.event.action != 'closed'
+    uses: ./.github/workflows/landscape-pptx.yml
+
   preview:
     if: github.event.action != 'closed'
+    needs: pptx
     name: Build and Deploy PR Preview
     runs-on: ubuntu-latest
     env:
@@ -54,6 +59,12 @@ jobs:
           # Ensure 404.html exists for GitHub Pages SPA routing
           [ -f build/404.html ] || cp build/index.html build/404.html
 
+      - name: Download landscape slide
+        uses: actions/download-artifact@v4
+        with:
+          name: sdv-landscape-pptx
+          path: build
+
       - name: Deploy preview to GitHub Pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -68,7 +79,7 @@ jobs:
           PREVIEW_URL: ${{ env.PREVIEW_URL }}
         with:
           script: |
-            const body = `Preview is ready: ${process.env.PREVIEW_URL}`;
+            const body = `Preview is ready: ${process.env.PREVIEW_URL}\n\nLandscape slide: ${process.env.PREVIEW_URL}sdv-landscape.pptx`;
             const { owner, repo } = context.repo;
             const issue_number = context.issue.number;
             const marker = '<!-- pr-preview-link -->';

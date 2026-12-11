@@ -86,6 +86,71 @@ Use a previously downloaded JSON file instead:
 python ./tools/generate_data_static.py --input projects.json --output data.yml
 ```
 
+### Complete run with releases
+
+The script looks up the GitHub repositories of every project and their latest
+release (or tag). Without a GitHub token, GitHub allows only 60 requests per
+hour, so the limit is reached after a few projects. The rest of `data.yml` is
+then written **without repositories and releases**, and the only sign is the
+warning `GitHub API rate limit reached` in the output.
+
+For a complete `data.yml`, always pass a GitHub token. A token without any
+scopes (or a fine-grained token with public repository read access) is enough,
+because only public repositories are read.
+
+With the [GitHub CLI](https://cli.github.com/) logged in (`gh auth login`),
+use its token directly:
+
+#### bash, Git Bash, macOS, Linux
+
+```shell
+GITHUB_TOKEN=$(gh auth token) python ./tools/generate_data_static.py --output data.yml -v
+```
+
+#### PowerShell
+
+```powershell
+$env:GITHUB_TOKEN = gh auth token; python ./tools/generate_data_static.py --output data.yml -v
+```
+
+Or pass a personal access token yourself:
+
+```shell
+python ./tools/generate_data_static.py --output data.yml --github-token <your-token> -v
+```
+
+A full run takes a few minutes. To check that releases were collected, make
+sure the output has no `rate limit` warning, and that `data.yml` contains
+`latest_release:` entries with a `tag_name`:
+
+```shell
+grep -c "tag_name:" data.yml
+```
+
+### Update data.yml with a GitHub Action
+
+Instead of running the script locally, start the
+[Update data.yml](.github/workflows/update-data.yml) workflow from the
+**Actions** tab (**Run workflow**). It runs the complete generation, including
+repositories and releases, commits `data.yml` and any new logos to a new branch
+`data-update/<date>-run<number>`, and opens a pull request against `main` (or
+the branch you choose). The pull request lists the number of projects and
+releases found and any unmapped projects.
+
+- If nothing changed, no pull request is created.
+- If the GitHub API rate limit is reached, the run fails instead of proposing
+  an incomplete `data.yml`. Run it again later.
+
+One-time repository setup:
+
+- **Settings → Actions → General → Workflow permissions**: enable
+  **Allow GitHub Actions to create and approve pull requests**.
+- Optional: add a repository secret `DATA_UPDATE_TOKEN` (a token with
+  *Contents* and *Pull requests* write access). Pull requests opened with the
+  default token do not start other workflows, so Build and PR Preview only run
+  on the pull request when this secret is set. Without it, close and reopen
+  the pull request to start them.
+
 ### Static category mapping
 
 Edit [`static_categories.yml`](static_categories.yml) to control how projects
@@ -157,4 +222,109 @@ options:
   --categories FILE     Static categories YAML (default: static_categories.yml)
   --github-token TOKEN  GitHub personal access token
   -v, --verbose         Enable verbose progress output
+```
+
+## Landscape slide (PowerPoint)
+
+The `tools/generate_pptx.py` script creates a one-slide PowerPoint overview of
+the landscape in the Eclipse SDV slide design: one block per category, one
+entry with a small logo per project. It only reads files from this repository:
+
+- [`static_categories.yml`](static_categories.yml): categories, subcategories and their order
+- [`data.yml`](data.yml): logo file and homepage link of each project
+- `logos/`: the logo files
+- [`tools/templates/sdv-template.pptx`](tools/templates/sdv-template.pptx): Eclipse SDV slide layout (logo, footer, fonts)
+
+The slide is generated automatically and published in these places:
+
+- **Website:** the [Deploy](.github/workflows/deploy.yml) workflow publishes it
+  to GitHub Pages next to the landscape, at
+  <https://eclipse-sdv-landscape.github.io/sdv-landscape/sdv-landscape.pptx>.
+- **PR previews:** the [PR Preview](.github/workflows/preview.yml) workflow
+  publishes it with each preview, at `<preview URL>/sdv-landscape.pptx`, and
+  links it in the preview comment on the pull request.
+- **Releases:** attached to every release as `sdv-landscape-<tag>.pptx`.
+- **Workflow artifact:** `sdv-landscape-pptx`, on pushes to `main` that change
+  the slide's inputs, and when the workflow is started manually.
+
+All of these use the same reusable workflow,
+[Landscape slide](.github/workflows/landscape-pptx.yml), which generates the
+slide and saves it as the `sdv-landscape-pptx` artifact. Deploy and PR Preview
+call it and copy that artifact into the site before publishing.
+
+> **Hint:** Run all commands from the repository root folder.
+
+### Generate the slide locally
+
+Requires Python 3.9 or newer.
+
+1. Install the dependencies (once):
+
+   ```shell
+   pip install -r tools/requirements-pptx.txt
+   ```
+
+2. Generate the slide:
+
+   ```shell
+   python ./tools/generate_pptx.py
+   ```
+
+   The slide is written to `build/sdv-landscape.pptx`. Use `--output` to write
+   it somewhere else:
+
+   ```shell
+   python ./tools/generate_pptx.py --output my-landscape.pptx
+   ```
+
+3. Open the file in PowerPoint, Keynote or LibreOffice, or upload it to Google
+   Drive and open it with Google Slides.
+
+To include the latest projects, regenerate `data.yml` first (see
+[Data Generation](#data-generation)).
+
+### Warnings
+
+The script prints a warning on the terminal and still writes the slide when:
+
+- a project is listed in `static_categories.yml` but not in `data.yml`: the project is left out;
+- a project is in `data.yml` but not in `static_categories.yml`: the project is shown in an **Other** block;
+- a logo file is missing or cannot be read: the project gets a coloured dot instead;
+- a category has no place in the slide grid: the category is added to the middle column.
+
+Pass `--strict` to exit with an error code when there are warnings, for
+example in CI.
+
+Generated text-only logos (`eclipse-*-text-logo.svg`) are shown as a coloured
+dot, since they only repeat the project name. Other SVG logos need the optional
+`cairosvg` package (`pip install cairosvg`); without it they are also shown as a
+dot.
+
+### Changing the layout
+
+The position of each category on the slide, the column widths, and the label
+and colour of each category header are set in the `LAYOUT` and
+`CATEGORY_STYLE` tables at the top of `tools/generate_pptx.py`. If the content
+does not fit, the script shrinks it (down to 55%) and prints the scale it used.
+
+### All options
+
+```
+usage: generate_pptx.py [-h] [--static STATIC] [--data DATA] [--logos LOGOS]
+                        [--template TEMPLATE] [--output OUTPUT]
+                        [--title TITLE] [--subtitle SUBTITLE]
+                        [--source SOURCE] [--strict]
+
+options:
+  --static STATIC       Categories file (default: static_categories.yml)
+  --data DATA           Project data (default: data.yml)
+  --logos LOGOS         Logo folder (default: logos)
+  --template TEMPLATE   Slide template (default: tools/templates/sdv-template.pptx);
+                        if the file does not exist, a plain slide is used
+  --output, -o OUTPUT   Output file (default: build/sdv-landscape.pptx)
+  --title TITLE         Slide title (default: "Eclipse SDV project landscape")
+  --subtitle SUBTITLE   Orange line under the title (default: "ALL PROJECTS ARE ECLIPSE PROJECTS")
+  --source SOURCE       Note at the bottom right; {date} is replaced with today's date
+                        (default: "Source: eclipse-sdv-landscape.github.io ({date})")
+  --strict              Exit with code 1 if there were warnings
 ```

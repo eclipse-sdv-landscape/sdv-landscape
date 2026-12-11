@@ -21,7 +21,6 @@ categories:
       - name: Process & Frameworks
         items:
           - Eclipse Trustable Software Framework
-          - Eclipse SDV-LVL 
   - name: Distributions and Frameworks
     subcategories:
       - name: Distributions
@@ -80,3 +79,8 @@ categories:
       - name: AI
         items:
           - Eclipse LMOS
+  - name: Taxonomy
+    subcategories:
+      - name: Taxonomy
+        items:
+          - Eclipse SDV-LVL 
