@@ -361,8 +361,12 @@ PR preview at `<preview URL>/radar/`.
 - **Overrides:** reviewers can replace a computed ring (or quadrant) in the
   `overrides` list of [`radar.yml`](radar.yml). Every override needs a
   `rationale`, which is shown on the radar; overrides without one are ignored.
-- **External technologies** (not Eclipse SDV projects) are listed under
+- **Other Eclipse projects** (outside the SDV working group) are listed by id
+  under `eclipse_projects` in `radar.yml`. Their ring is computed with the same
+  rules, from the data in `radar/eclipse-projects.yml` (see below).
+- **External technologies** (not Eclipse projects) are listed under
   `external` in `radar.yml`, with quadrant, ring, description and rationale.
+  `related` links an entry to other radar entries.
 
 The thresholds, quadrants and ring texts are set in `radar.yml`.
 
@@ -374,7 +378,8 @@ data. A frozen edition does not change any more, and the next edition shows
 which entries are **new** or **moved** compared with it.
 
 1. In a branch, set `edition:` in `radar.yml` to the new edition (for example
-   `2027-H2`). Regenerate `data.yml` first, so releases are current.
+   `2027-H2`). Regenerate `data.yml` and rerun `tools/rate_eclipse_projects.py`
+   first, so releases are current.
 2. Open a pull request. Review the draft in the PR preview (`<preview URL>/radar/`)
    and add overrides with rationales, or external technologies, where needed.
 3. When the review is done, freeze the edition in the same pull request and
@@ -385,6 +390,39 @@ which entries are **new** or **moved** compared with it.
    ```
 
    This saves `radar/editions/<edition>.json`, which the site then shows.
+
+### Rating all Eclipse projects
+
+`tools/rate_eclipse_projects.py` reads all projects from the
+[Eclipse projects API](https://projects.eclipse.org/api/projects), skips
+archived projects and those of the SDV working group, and rates the rest for
+SDV relevance (0–100):
+
+- **Relevance (0–60):** keywords in name, summary and tags (vehicle, embedded
+  and real-time, middleware, diagnostics, OTA, simulation, functional safety,
+  ...), the *Automotive* and *IoT and Edge* technology types and the Automotive
+  top-level project.
+- **Health (0–40):** project phase, age of the newest release (Eclipse release
+  records and the latest GitHub releases of the project's repositories) and
+  whether code repositories exist.
+
+It writes `radar/eclipse-projects.yml` (read by the radar generator) and the
+report [`radar/eclipse-projects.md`](radar/eclipse-projects.md), grouped into
+tiers A, B and C. Run it before each edition and add projects from the report
+to `eclipse_projects` in `radar.yml`:
+
+```shell
+GITHUB_TOKEN=$(gh auth token) python ./tools/rate_eclipse_projects.py
+```
+
+```powershell
+$env:GITHUB_TOKEN = gh auth token; python ./tools/rate_eclipse_projects.py
+```
+
+Without `GITHUB_TOKEN`, only the Eclipse release records are used, and
+projects that release only on GitHub look older than they are. Some projects
+publish neither (for example only tags); check their newest release in the
+report and use an override where the computed ring is wrong.
 
 ### Generate the radar locally
 
@@ -401,6 +439,7 @@ This writes `build/radar/index.html` (open it in a browser) and
   --config FILE      Radar configuration (default: radar.yml)
   --data FILE        Project data (default: data.yml)
   --editions DIR     Frozen editions (default: radar/editions)
+  --eclipse-projects FILE  Rated Eclipse projects (default: radar/eclipse-projects.yml)
   --output, -o DIR   Output folder (default: build/radar)
   --freeze           Save the current edition to radar/editions/<edition>.json
   --force            With --freeze: replace an existing frozen edition

@@ -16,13 +16,16 @@ generate_radar.py
 =================
 
 Generates the Eclipse SDV tech radar: a self-contained HTML page (radar
-picture plus a list of all entries) and a JSON file.
+picture plus a list of all entries), a JSON file, and an export for
+Thoughtworks' Build Your Own Radar (byor.csv / byor.json).
 
 Inputs (all from this repository):
 
 * ``radar.yml``               - edition, quadrants, rings, rules, overrides and
                                 external technologies
 * ``data.yml``                - Eclipse SDV projects with phase and releases
+* ``radar/eclipse-projects.yml`` - other Eclipse projects, rated by
+                                ``tools/rate_eclipse_projects.py``
 * ``radar/editions/*.json``   - frozen (published) editions
 
 Rings of Eclipse SDV projects are computed from ``data.yml``; an override in
@@ -43,6 +46,7 @@ Dependencies: PyYAML.
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import html
 import json
@@ -183,7 +187,7 @@ def load_yaml(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
-def build_edition(config: dict, data: dict, today: dt.date) -> dict:
+def build_edition(config: dict, data: dict, today: dt.date, eclipse_rated: Optional[dict] = None) -> dict:
     quadrants = config["quadrants"]
     rings = config["rings"]
     ring_ids = [r["id"] for r in rings]
@@ -242,9 +246,57 @@ def build_edition(config: dict, data: dict, today: dt.date) -> dict:
                     "release": {"tag": newest["tag"], "date": newest["date"].isoformat(), "url": newest["url"]} if newest else None,
                 })
 
+    # Eclipse projects outside the SDV working group (rated by tools/rate_eclipse_projects.py)
+    rated = {r["id"]: r for r in (eclipse_rated or {}).get("projects", [])}
+    for entry in config.get("eclipse_projects") or []:
+        entry = {"id": entry} if isinstance(entry, str) else dict(entry)
+        rec = rated.get(entry.get("id"))
+        if rec is None:
+            warn(f"eclipse_projects: {entry.get('id')!r} is not in radar/eclipse-projects.yml "
+                 "(run tools/rate_eclipse_projects.py) - skipped")
+            continue
+        key = norm(rec["name"])
+        if key in seen:
+            warn(f"eclipse_projects: {rec['name']!r} is already on the radar - skipped")
+            continue
+        seen.add(key)
+        rel = rec.get("latest_release")
+        item = {"project": rec.get("state"),
+                "repositories": [{"latest_release": {"tag_name": rel["name"], "published_at": rel["date"],
+                                                     "url": rel.get("url")}}] if rel else []}
+        ov = overrides.get(key, {})
+        quadrant = ov.get("quadrant") or entry.get("quadrant") or rec.get("quadrant")
+        if quadrant not in quadrant_ids:
+            warn(f"eclipse_projects: {rec['name']!r} has an unknown quadrant {quadrant!r} - skipped")
+            continue
+        ring, reasons = compute_ring(item, rules, today)
+        computed = ring
+        if ov.get("ring"):
+            ring = ov["ring"]
+        reasons.append(f"SDV relevance score {rec['score']}/100 (Eclipse project outside the SDV working group)")
+        facts = release_facts(item)
+        newest = facts["newest_stable"] or facts["newest"]
+        blips.append({
+            "key": key,
+            "name": rec["name"],
+            "label": entry.get("label") or display_name(rec["name"]),
+            "source": "eclipse-other",
+            "quadrant": quadrant,
+            "ring": ring,
+            "computed_ring": computed,
+            "overridden": bool(ov.get("ring")) and ov["ring"] != computed,
+            "rationale": " ".join(str(ov.get("rationale", "")).split()),
+            "reasons": reasons,
+            "description": rec.get("summary") or "",
+            "phase": rec.get("state"),
+            "url": rec.get("website") or rec.get("url"),
+            "release": {"tag": newest["tag"], "date": newest["date"].isoformat(), "url": newest["url"]} if newest else None,
+            "related": [str(r) for r in entry.get("related") or []],
+        })
+
     for key in overrides:
         if key not in seen:
-            warn(f"override for {overrides[key]['name']!r} does not match any project in data.yml")
+            warn(f"override for {overrides[key]['name']!r} does not match any project on the radar")
 
     for ext in config.get("external") or []:
         key = norm(ext.get("name"))
@@ -274,7 +326,20 @@ def build_edition(config: dict, data: dict, today: dt.date) -> dict:
             "phase": None,
             "url": ext.get("url"),
             "release": None,
+            "related": [str(r) for r in ext.get("related") or []],
         })
+
+    # resolve "related" names to radar entries
+    by_key = {b["key"]: b for b in blips}
+    for b in blips:
+        resolved = []
+        for name in b.get("related", []):
+            target = by_key.get(norm(name))
+            if target is None:
+                warn(f"{b['name']!r}: related entry {name!r} is not on the radar")
+            else:
+                resolved.append(target["key"])
+        b["related"] = resolved
 
     return {
         "edition": str(config["edition"]),
@@ -428,7 +493,7 @@ def render_svg(edition: dict) -> str:
 STATUS_TEXT = {"new": "New", "moved-in": "Moved in", "moved-out": "Moved out"}
 
 
-def render_entry(b: dict, rings: List[dict]) -> str:
+def render_entry(b: dict, rings: List[dict], by_key: Dict[str, dict]) -> str:
     ring_names = {r["id"]: r["name"] for r in rings}
     badges = []
     if b.get("status") in STATUS_TEXT:
@@ -436,6 +501,8 @@ def render_entry(b: dict, rings: List[dict]) -> str:
         badges.append(f'<span class="badge badge-{b["status"]}">{STATUS_TEXT[b["status"]]}{esc(extra)}</span>')
     if b["source"] == "external":
         badges.append('<span class="badge badge-external">External</span>')
+    elif b["source"] == "eclipse-other":
+        badges.append('<span class="badge badge-eclipse">Eclipse project</span>')
     if b["overridden"]:
         badges.append('<span class="badge badge-review">Reviewed</span>')
     body = []
@@ -447,6 +514,10 @@ def render_entry(b: dict, rings: List[dict]) -> str:
         heading = "Computed ring" + (f': {esc(ring_names.get(b["computed_ring"], ""))} (replaced by review)' if b["overridden"] else "")
         items = "".join(f"<li>{esc(r)}</li>" for r in b["reasons"])
         body.append(f'<p class="reasons-title">{heading}</p><ul class="reasons">{items}</ul>')
+    related = [by_key[k] for k in b.get("related", []) if k in by_key]
+    if related:
+        refs = ", ".join(f'<a href="#entry-{r["id"]}" class="related" data-id="{r["id"]}">{r["id"]} {esc(r["label"])}</a>' for r in related)
+        body.append(f'<p class="links">Related: {refs}</p>')
     links = []
     if b["url"]:
         links.append(f'<a href="{esc(b["url"])}" target="_blank" rel="noopener">Website</a>')
@@ -458,8 +529,71 @@ def render_entry(b: dict, rings: List[dict]) -> str:
             f'<span class="name">{esc(b["label"])} {"".join(badges)}</span></summary>{"".join(body)}</details></li>')
 
 
+# --------------------------------------------------------------------------
+# Export for Thoughtworks "Build Your Own Radar" (BYOR)
+# --------------------------------------------------------------------------
+BYOR_FIELDS = ["name", "ring", "quadrant", "isNew", "status", "description"]
+BYOR_STATUS = {"new": "New", "moved-in": "Moved In", "moved-out": "Moved Out"}
+SOURCE_TEXT = {"eclipse": "Eclipse SDV project", "eclipse-other": "Eclipse project outside the SDV working group",
+               "external": "External technology"}
+
+
+def byor_rows(edition: dict) -> List[dict]:
+    """One row per entry in BYOR's format (name, ring, quadrant, isNew, status, description).
+
+    BYOR draws rings and quadrants in the order they first appear, so rows are
+    sorted by ring (centre first) and quadrant. The description is HTML.
+    """
+    rings = {r["id"]: r["name"] for r in edition["rings"]}
+    quadrants = {q["id"]: q["name"] for q in edition["quadrants"]}
+    r_order = list(rings)
+    q_order = list(quadrants)
+    by_key = {b["key"]: b for b in edition["blips"]}
+    rows = []
+    for b in sorted(edition["blips"], key=lambda b: (r_order.index(b["ring"]), q_order.index(b["quadrant"]), b["id"])):
+        parts = [f"<p><em>{esc(SOURCE_TEXT.get(b['source'], ''))}</em></p>"]
+        if b["description"]:
+            parts.append(f"<p>{esc(b['description'])}</p>")
+        if b["rationale"]:
+            parts.append(f"<p><strong>Rationale:</strong> {esc(b['rationale'])}</p>")
+        if b["reasons"]:
+            head = "Computed ring" + (f": {esc(rings.get(b['computed_ring'], ''))} (replaced by review)"
+                                      if b["overridden"] else "")
+            parts.append(f"<p><strong>{head}</strong></p><ul>" + "".join(f"<li>{esc(r)}</li>" for r in b["reasons"]) + "</ul>")
+        related = [by_key[k]["label"] for k in b.get("related", []) if k in by_key]
+        if related:
+            parts.append(f"<p>Related: {esc(', '.join(related))}</p>")
+        links = []
+        if b["url"]:
+            links.append(f'<a href="{esc(b["url"])}">Website</a>')
+        if b.get("release") and b["release"].get("url"):
+            links.append(f'<a href="{esc(b["release"]["url"])}">Release {esc(b["release"]["tag"])}</a>')
+        if links:
+            parts.append("<p>" + " · ".join(links) + "</p>")
+        status = b.get("status", "unchanged")
+        rows.append({
+            "name": b["label"],
+            "ring": rings[b["ring"]],
+            "quadrant": quadrants[b["quadrant"]],
+            "isNew": "TRUE" if status == "new" else "FALSE",
+            "status": BYOR_STATUS.get(status, "No Change"),
+            "description": "".join(parts),
+        })
+    return rows
+
+
+def write_byor(edition: dict, out_dir: Path) -> None:
+    rows = byor_rows(edition)
+    with (out_dir / "byor.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=BYOR_FIELDS, quoting=csv.QUOTE_ALL)
+        w.writeheader()
+        w.writerows(rows)
+    (out_dir / "byor.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def render_html(edition: dict, draft: bool) -> str:
     quadrants, rings = edition["quadrants"], edition["rings"]
+    by_key = {b["key"]: b for b in edition["blips"]}
     columns = []
     for qi, q in enumerate(quadrants):
         parts = [f'<section class="quadrant"><h2 style="color:{QUADRANT_COLORS[qi]}">{esc(q["name"])}</h2>']
@@ -468,7 +602,7 @@ def render_html(edition: dict, draft: bool) -> str:
             if not entries:
                 continue
             parts.append(f'<h3>{esc(r["name"])}</h3><ol class="entries">')
-            parts.extend(render_entry(b, rings) for b in entries)
+            parts.extend(render_entry(b, rings, by_key) for b in entries)
             parts.append("</ol>")
         parts.append("</section>")
         columns.append("".join(parts))
@@ -528,6 +662,7 @@ summary::-webkit-details-marker {{ display:none; }}
 .badge-new {{ background:#FFE7D3; color:#8A3E00; }}
 .badge-moved-in, .badge-moved-out {{ background:#E3F1E7; color:#1D5A2E; }}
 .badge-external {{ background:#E6E6E6; color:#333; }}
+.badge-eclipse {{ background:#E4E9F7; color:#2A3F7A; }}
 details > p, details > ul {{ margin:6px 10px 8px; font-size:.88rem; }}
 .reasons-title {{ font-weight:600; color:#595959; margin-bottom:2px !important; }}
 .reasons {{ padding-left:30px !important; color:#595959; }}
@@ -557,7 +692,7 @@ footer {{ color:#595959; font-size:.8rem; padding-bottom:24px; }}
 <li><svg width="22" height="22" viewBox="-11 -11 22 22"><path d="M0,-9 L9,7 L-9,7 Z" fill="#6B2278"/></svg>Moved to another ring</li>
 <li><svg width="22" height="22" viewBox="-11 -11 22 22"><circle r="8" fill="#6B2278" fill-opacity=".75" stroke="#fff" stroke-dasharray="3 2"/></svg>External technology</li>
 </ul>
-<p>Rings of Eclipse SDV projects are computed from the landscape data (project phase and releases) and can be changed by review. Select an entry for details.</p>
+<p>Rings of Eclipse projects are computed from their project phase and releases and can be changed by review; external technologies are placed by review. Select an entry for details.</p>
 </aside>
 </div>
 <div class="quadrants">
@@ -565,7 +700,7 @@ footer {{ color:#595959; font-size:.8rem; padding-bottom:24px; }}
 </div>
 </main>
 <footer>
-<p>Source: <a href="../">Eclipse SDV landscape</a> · radar.yml in <a href="https://github.com/eclipse-sdv-landscape/sdv-landscape">eclipse-sdv-landscape/sdv-landscape</a> ·
+<p>Source: <a href="../">Eclipse SDV landscape</a> · Data: <a href="radar.json">radar.json</a>, for Build Your Own Radar: <a href="byor.csv">byor.csv</a> / <a href="byor.json">byor.json</a> · radar.yml in <a href="https://github.com/eclipse-sdv-landscape/sdv-landscape">eclipse-sdv-landscape/sdv-landscape</a> ·
 Copyright© Eclipse Foundation AISBL and contributors. Made available under CC-BY-SA 4.0 International.</p>
 </footer>
 <script>
@@ -592,6 +727,9 @@ Copyright© Eclipse Foundation AISBL and contributors. Made available under CC-B
     b.addEventListener('click', function () {{ open(id); }});
     b.addEventListener('keydown', function (ev) {{ if (ev.key === 'Enter') open(id); }});
   }});
+  document.querySelectorAll('a.related').forEach(function (a) {{
+    a.addEventListener('click', function (ev) {{ ev.preventDefault(); open(a.getAttribute('data-id')); }});
+  }});
   document.querySelectorAll('.entries li').forEach(function (e) {{
     var id = e.getAttribute('data-id');
     e.addEventListener('mouseenter', function () {{ highlight(id, true); }});
@@ -612,8 +750,10 @@ def main(argv=None) -> int:
     ap.add_argument("--config", type=Path, default=REPO / "radar.yml")
     ap.add_argument("--data", type=Path, default=REPO / "data.yml")
     ap.add_argument("--editions", type=Path, default=REPO / "radar" / "editions")
+    ap.add_argument("--eclipse-projects", type=Path, default=REPO / "radar" / "eclipse-projects.yml",
+                    help="rated Eclipse projects (default: radar/eclipse-projects.yml)")
     ap.add_argument("--output", "-o", type=Path, default=REPO / "build" / "radar",
-                    help="output folder for index.html and radar.json (default: build/radar)")
+                    help="output folder for index.html, radar.json and the BYOR export (default: build/radar)")
     ap.add_argument("--freeze", action="store_true",
                     help="save the current edition to radar/editions/<edition>.json (publish it)")
     ap.add_argument("--force", action="store_true", help="with --freeze: overwrite an existing frozen edition")
@@ -641,7 +781,9 @@ def main(argv=None) -> int:
         draft = False
         print(f"info: rendering frozen edition {name}", file=sys.stderr)
     else:
-        edition = build_edition(config, load_yaml(args.data), today)
+        rated_file = args.eclipse_projects
+        eclipse_rated = load_yaml(rated_file) if rated_file.exists() else {}
+        edition = build_edition(config, load_yaml(args.data), today, eclipse_rated)
         mark_movement(edition, previous)
         number_blips(edition)
         draft = not args.freeze
@@ -653,6 +795,7 @@ def main(argv=None) -> int:
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "index.html").write_text(render_html(edition, draft), encoding="utf-8")
     (args.output / "radar.json").write_text(json.dumps(edition, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_byor(edition, args.output)
 
     counts = {r["id"]: sum(1 for b in edition["blips"] if b["ring"] == r["id"]) for r in edition["rings"]}
     summary = ", ".join(f"{r['name']}: {counts[r['id']]}" for r in edition["rings"])
