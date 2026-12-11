@@ -328,3 +328,82 @@ options:
                         (default: "Source: eclipse-sdv-landscape.github.io ({date})")
   --strict              Exit with code 1 if there were warnings
 ```
+
+## Tech radar
+
+The tech radar shows Eclipse SDV projects and technologies from the wider SDV
+ecosystem in four rings, in the style of the
+[Thoughtworks Technology Radar](https://www.thoughtworks.com/radar):
+
+| Ring | Meaning |
+|---|---|
+| **Production-ready** | Mature and released; ready for use in products |
+| **Pilot** | Stable releases; prove it in pilots and evaluation projects |
+| **Explore** | Early or new; worth exploring and following |
+| **Caution** | No recent releases or archived; check carefully before new use |
+
+It is published next to the landscape at
+<https://eclipse-sdv-landscape.github.io/sdv-landscape/radar/>, and with each
+PR preview at `<preview URL>/radar/`.
+
+### How entries get their ring
+
+- **Eclipse SDV projects** come from `data.yml`. Their ring is computed from
+  the Eclipse project phase and the GitHub releases:
+  - *Caution*: phase Archived, or no release for more than 24 months
+  - *Production-ready*: phase Regular (or Mature) and a stable release (1.0 or
+    later, no pre-release) within the last 18 months
+  - *Pilot*: a stable release within the last 18 months, still incubating
+  - *Explore*: everything else (no releases yet, or only pre-1.0 releases)
+
+  The reasons are shown on every entry. The quadrant follows the landscape
+  category (mapping in `radar.yml`).
+- **Overrides:** reviewers can replace a computed ring (or quadrant) in the
+  `overrides` list of [`radar.yml`](radar.yml). Every override needs a
+  `rationale`, which is shown on the radar; overrides without one are ignored.
+- **External technologies** (not Eclipse SDV projects) are listed under
+  `external` in `radar.yml`, with quadrant, ring, description and rationale.
+
+The thresholds, quadrants and ring texts are set in `radar.yml`.
+
+### Editions (twice a year)
+
+The radar is published in editions, for example `2027-H1`. Until an edition is
+frozen, the site shows it as a **draft** that is recomputed from the current
+data. A frozen edition does not change any more, and the next edition shows
+which entries are **new** or **moved** compared with it.
+
+1. In a branch, set `edition:` in `radar.yml` to the new edition (for example
+   `2027-H2`). Regenerate `data.yml` first, so releases are current.
+2. Open a pull request. Review the draft in the PR preview (`<preview URL>/radar/`)
+   and add overrides with rationales, or external technologies, where needed.
+3. When the review is done, freeze the edition in the same pull request and
+   merge it:
+
+   ```shell
+   python ./tools/generate_radar.py --freeze
+   ```
+
+   This saves `radar/editions/<edition>.json`, which the site then shows.
+
+### Generate the radar locally
+
+Requires Python 3.9 or newer and PyYAML (`pip install pyyaml`).
+
+```shell
+python ./tools/generate_radar.py
+```
+
+This writes `build/radar/index.html` (open it in a browser) and
+`build/radar/radar.json`. Options:
+
+```
+  --config FILE      Radar configuration (default: radar.yml)
+  --data FILE        Project data (default: data.yml)
+  --editions DIR     Frozen editions (default: radar/editions)
+  --output, -o DIR   Output folder (default: build/radar)
+  --freeze           Save the current edition to radar/editions/<edition>.json
+  --force            With --freeze: replace an existing frozen edition
+  --date YYYY-MM-DD  Compute as of this date instead of today
+  --strict           Exit with code 1 if there were warnings
+```

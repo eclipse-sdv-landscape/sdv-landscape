@@ -19,9 +19,12 @@ jobs:
   pptx:
     uses: ./.github/workflows/landscape-pptx.yml
 
+  radar:
+    uses: ./.github/workflows/tech-radar.yml
+
   deploy:
     name: Deploy to GitHub Pages
-    needs: [build, pptx]
+    needs: [build, pptx, radar]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +52,12 @@ jobs:
         with:
           name: sdv-landscape-pptx
           path: build
+
+      - name: Download tech radar
+        uses: actions/download-artifact@v4
+        with:
+          name: sdv-tech-radar
+          path: build/radar
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4

@@ -1,0 +1,109 @@
+# Eclipse SDV tech radar
+#
+# The radar shows every project from data.yml, plus the external technologies
+# listed below, in one of four rings. Rings of Eclipse SDV projects are
+# computed from data.yml (project phase and releases, see "rules"); a reviewed
+# override with a rationale can replace the computed ring.
+#
+# Twice a year: set a new "edition", review the draft in a pull request
+# (PR preview: <preview URL>/radar/), then freeze it:
+#   python ./tools/generate_radar.py --freeze
+# See README.md, section "Tech radar".
+
+edition: "2027-H1"
+title: Eclipse SDV tech radar
+
+# Quadrants, in drawing order: top left, top right, bottom left, bottom right.
+# "categories" maps landscape categories (static_categories.yml) to a quadrant.
+quadrants:
+  - id: tooling
+    name: Tooling & DevOps
+    categories: [Tooling Devops]
+  - id: communication
+    name: Communication & Middleware
+    categories: [Service Fabric and Communication]
+  - id: platforms
+    name: Platforms & Applications
+    categories: [Distributions and Frameworks, Example Applications, AI, Taxonomy]
+  - id: runtime
+    name: Runtime & OS
+    categories: [Runtime and Orchestration, RTOS]
+
+# Rings, from the centre outwards.
+rings:
+  - id: production-ready
+    name: Production-ready
+    description: Mature and released; ready for use in products.
+  - id: pilot
+    name: Pilot
+    description: Stable releases; prove it in pilots and evaluation projects.
+  - id: explore
+    name: Explore
+    description: Early or new; worth exploring and following.
+  - id: caution
+    name: Caution
+    description: No recent releases or archived; check carefully before new use.
+
+# How the ring of an Eclipse SDV project is computed from data.yml.
+rules:
+  # Eclipse project phases ("project:" in data.yml) that count as mature
+  mature_phases: [Regular, Mature]
+  # Phases that always lead to "caution"
+  archived_phases: [Archived]
+  # A release is "recent" if it is at most this many months old
+  recent_release_months: 18
+  # Projects whose newest release is older than this are put in "caution"
+  stale_release_months: 24
+
+# Reviewed exceptions to the computed ring. Each needs a rationale; it is
+# shown on the radar. Optional: "quadrant" to move a project to another quadrant.
+overrides: []
+#  - name: Eclipse Zenoh
+#    ring: production-ready
+#    rationale: >
+#      Why the reviewers placed it here.
+
+# Technologies from the wider SDV ecosystem (not Eclipse SDV projects).
+# Their ring is always set here, with a rationale.
+external:
+  - name: COVESA Vehicle Signal Specification (VSS)
+    quadrant: communication
+    ring: explore
+    url: https://covesa.github.io/vehicle_signal_specification/
+    description: >
+      Common taxonomy and syntax for describing vehicle signals, used by
+      Eclipse Kuksa and other SDV projects.
+    rationale: Proposed for review.
+  - name: ROS 2
+    quadrant: communication
+    ring: explore
+    url: https://docs.ros.org/
+    description: >
+      Robot Operating System 2, a middleware and set of libraries for robotics
+      and automated driving software.
+    rationale: Proposed for review.
+  - name: SOAFEE
+    quadrant: platforms
+    ring: explore
+    url: https://www.soafee.io/
+    description: >
+      Scalable Open Architecture for Embedded Edge, an industry initiative
+      bringing cloud-native architecture to mixed-criticality automotive
+      systems.
+    rationale: Proposed for review.
+  - name: Zephyr RTOS
+    quadrant: runtime
+    ring: explore
+    url: https://zephyrproject.org/
+    description: >
+      Open source real-time operating system for resource-constrained devices,
+      hosted by the Linux Foundation.
+    rationale: Proposed for review.
+  - name: Rust
+    quadrant: tooling
+    ring: explore
+    url: https://www.rust-lang.org/
+    description: >
+      Memory-safe systems programming language, used by several Eclipse SDV
+      projects.
+    rationale: Proposed for review.
