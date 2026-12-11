@@ -1,0 +1,1587 @@
+{
+  "edition": "2027-H1",
+  "title": "Eclipse SDV tech radar",
+  "date": "2026-12-11",
+  "quadrants": [
+    {
+      "id": "tooling",
+      "name": "Tooling & DevOps"
+    },
+    {
+      "id": "communication",
+      "name": "Communication & Middleware"
+    },
+    {
+      "id": "platforms",
+      "name": "Platforms & Applications"
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime & OS"
+    }
+  ],
+  "rings": [
+    {
+      "id": "production-ready",
+      "name": "Production-ready",
+      "description": "Mature and released; ready for use in products."
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "description": "Stable releases; prove it in pilots and evaluation projects."
+    },
+    {
+      "id": "explore",
+      "name": "Explore",
+      "description": "Early or new; worth exploring and following."
+    },
+    {
+      "id": "caution",
+      "name": "Caution",
+      "description": "No recent releases or archived; check carefully before new use."
+    }
+  ],
+  "blips": [
+    {
+      "key": "eclipse hawkbit",
+      "name": "Eclipse hawkBit",
+      "label": "hawkBit",
+      "source": "eclipse-other",
+      "quadrant": "tooling",
+      "ring": "production-ready",
+      "computed_ring": "production-ready",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Regular",
+        "Newest release: 1.2.1 (2026-11-25)",
+        "Mature phase and a stable release within 18 months",
+        "SDV relevance score 66/100 (Eclipse project outside the SDV working group)"
+      ],
+      "description": "Project hawkBit aims to create a domain independent back end solution for rolling out software updates to constrained edge devices as well as more powerful controllers and gateways connected to IP...",
+      "phase": "Regular",
+      "url": "https://eclipse.dev/hawkbit/",
+      "release": {
+        "tag": "1.2.1",
+        "date": "2026-11-25",
+        "url": "https://github.com/eclipse-hawkbit/hawkbit/releases/tag/1.2.1"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 1
+    },
+    {
+      "key": "eclipse mdm|bl",
+      "name": "Eclipse MDM|BL",
+      "label": "MDM|BL",
+      "source": "eclipse-other",
+      "quadrant": "tooling",
+      "ring": "production-ready",
+      "computed_ring": "production-ready",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Regular",
+        "Newest release: 5.3.0 (2025-12-01)",
+        "Mature phase and a stable release within 18 months",
+        "SDV relevance score 77/100 (Eclipse project outside the SDV working group)"
+      ],
+      "description": "The Eclipse MDM|BL comprises a bottom to top architecture view of three parts. The first one is a specific openMDM application model definition for the ASAM ODS data storage. The standardization...",
+      "phase": "Regular",
+      "url": "https://www.openmdm.org/",
+      "release": {
+        "tag": "5.3.0",
+        "date": "2025-12-01",
+        "url": "https://projects.eclipse.org/projects/automotive.mdmbl/releases/5.3.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 2
+    },
+    {
+      "key": "eclipse autowrx",
+      "name": "Eclipse Autowrx",
+      "label": "Autowrx",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v2026.11.30 (2026-11-30)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "Eclipse Autowrx is the open source implementation of digital.auto (http://digital.auto), an industry-wide initiative enabling the automotive industry to establish a new, digital-first approach for the...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.autowrx",
+      "release": {
+        "tag": "v2026.11.30",
+        "date": "2026-11-30",
+        "url": "https://github.com/eclipse-autowrx/autowrx/releases/tag/v2026.11.30"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 3
+    },
+    {
+      "key": "eclipse mosaic",
+      "name": "Eclipse MOSAIC™",
+      "label": "MOSAIC",
+      "source": "eclipse-other",
+      "quadrant": "tooling",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: 25.2 (2025-12-15)",
+        "Stable release within 18 months, still incubating",
+        "SDV relevance score 90/100 (Eclipse project outside the SDV working group)"
+      ],
+      "description": "Eclipse MOSAIC™ provides a multi-domain/multi-scale co-simulation environment for virtual testing of connected and automated driving and mobility solutions. Eclipse MOSAIC™ comes with a runtime...",
+      "phase": "Incubating",
+      "url": "https://www.eclipse.org/mosaic/",
+      "release": {
+        "tag": "25.2",
+        "date": "2025-12-15",
+        "url": "https://github.com/eclipse-mosaic/mosaic/releases/tag/25.2"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 4
+    },
+    {
+      "key": "eclipse velocitas",
+      "name": "Eclipse Velocitas",
+      "label": "Velocitas",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v1.3.1 (2026-11-30)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "Eclipse Velocitas™ provides an end-to-end, scalable, modular and open source development toolchain for creating containerized and non-containerized in-vehicle applications. Currently, the automotive...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.velocitas",
+      "release": {
+        "tag": "v1.3.1",
+        "date": "2026-11-30",
+        "url": "https://github.com/eclipse-velocitas/license-check/releases/tag/v1.3.1"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 5
+    },
+    {
+      "key": "eclipse arche",
+      "name": "Eclipse ArchE",
+      "label": "ArchE",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Eclipse ArchE (Architecture Enabler) provides a tool for Architecture Modeling following an holistic Model-Based-Systems-Engineering (MBSE) approach instead of having a heterogeneous environment of...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.arche",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 6
+    },
+    {
+      "key": "carla",
+      "name": "CARLA",
+      "label": "CARLA",
+      "source": "external",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Open source simulator for autonomous driving research and testing, with ROS 2 interfaces and native Autoware support since CARLA 1.0 (November 2026).",
+      "phase": null,
+      "url": "https://carla.org/",
+      "release": null,
+      "related": [
+        "autoware"
+      ],
+      "status": "unchanged",
+      "id": 7
+    },
+    {
+      "key": "ferrocene",
+      "name": "Ferrocene",
+      "label": "Ferrocene",
+      "source": "external",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Open source Rust compiler toolchain qualified for ISO 26262 (ASIL D) and IEC 61508; pre-built qualified binaries are commercial.",
+      "phase": null,
+      "url": "https://github.com/ferrocene/ferrocene",
+      "release": null,
+      "related": [
+        "rust"
+      ],
+      "status": "unchanged",
+      "id": 8
+    },
+    {
+      "key": "eclipse muto",
+      "name": "Eclipse Muto",
+      "label": "Muto",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v0.42_build_2 (2026-03-11)",
+        "Only pre-1.0 or pre-releases so far"
+      ],
+      "description": "Eclipse Muto provides an adaptive framework and a runtime platform for dynamically composable model-driven ROS software stacks. Eclipse Muto can be used to introspect, monitor and manipulate the...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.muto",
+      "release": {
+        "tag": "v0.42_build_2",
+        "date": "2026-03-11",
+        "url": "https://github.com/eclipse-muto/muto/releases/tag/v0.42_build_2"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 9
+    },
+    {
+      "key": "eclipse open vehicle api",
+      "name": "Eclipse Open Vehicle API",
+      "label": "Open Vehicle API",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "The Eclipse Open Vehicle API contains tools and a runtime to create a vehicle abstraction interface for signal- and event-driven functions. Component-based Transfer existing signal-based ECUs to HPC...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.openvehicle-api",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 10
+    },
+    {
+      "key": "eclipse opendut",
+      "name": "Eclipse openDuT",
+      "label": "openDuT",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v0.11.0-alpha.1 (2026-12-07)",
+        "Newest stable release (1.0 or later): v1.1.0 (2025-02-12)",
+        "No stable release (1.0 or later) within 18 months"
+      ],
+      "description": "Eclipse openDuT automates the testing and validation process for automotive software and applications. This includes offering a framework for the testing and validation process but also includes...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.opendut",
+      "release": {
+        "tag": "v1.1.0",
+        "date": "2025-02-12",
+        "url": "https://github.com/eclipse-opendut/cannelloni-build/releases/tag/v1.1.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 11
+    },
+    {
+      "key": "eclipse openpass",
+      "name": "Eclipse openPASS",
+      "label": "openPASS",
+      "source": "eclipse-other",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: 1.2.0 (2025-01-13)",
+        "No stable release (1.0 or later) within 18 months",
+        "SDV relevance score 65/100 (Eclipse project outside the SDV working group)"
+      ],
+      "description": "Eclipse openPASS™ (open Platform for Assessment of Safety Systems) tool is a developed framework for the simulation of interaction between traffic participants to evaluate and parametrize active...",
+      "phase": "Incubating",
+      "url": "https://openpass.eclipse.org/",
+      "release": {
+        "tag": "1.2.0",
+        "date": "2025-01-13",
+        "url": "https://projects.eclipse.org/projects/automotive.openpass/releases/1.2.0"
+      },
+      "related": [
+        "carla"
+      ],
+      "status": "unchanged",
+      "id": 12
+    },
+    {
+      "key": "eclipse openxilenv",
+      "name": "Eclipse OpenXilEnv",
+      "label": "OpenXilEnv",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Releases without a date (tags only)"
+      ],
+      "description": "Eclipse OpenXilEnv is a lightweight SIL/HIL environment that allows running embedded software functions on a PC without a target platform and compiler. Eclipse OpenXilEnv will provide a configurable...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.openxilenv",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 13
+    },
+    {
+      "key": "rust",
+      "name": "Rust",
+      "label": "Rust",
+      "source": "external",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Memory-safe systems programming language, used by several Eclipse SDV projects.",
+      "phase": null,
+      "url": "https://www.rust-lang.org/",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 14
+    },
+    {
+      "key": "eclipse sdv developer console",
+      "name": "Eclipse SDV Developer Console",
+      "label": "SDV Developer Console",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Eclipse SDV Developer Console (DCO) integrates necessary sources for software lifecycle management and there by optimizes the complete process from development to release of software. The core of DCO...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.dco",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 15
+    },
+    {
+      "key": "eclipse sdv hephaestus",
+      "name": "Eclipse SDV Hephaestus",
+      "label": "SDV Hephaestus",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Eclipse SDV Hephaestus ensures low efforts for contributors to participate in a Eclipse SDV project, the implementation is based on open source tools. The starting point for this project is the...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.hephaestus",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 16
+    },
+    {
+      "key": "eclipse sumo",
+      "name": "Eclipse SUMO™",
+      "label": "SUMO",
+      "source": "eclipse-other",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Regular",
+        "Newest release: 1.23.1 (2025-05-08)",
+        "No stable release (1.0 or later) within 18 months",
+        "SDV relevance score 90/100 (Eclipse project outside the SDV working group)"
+      ],
+      "description": "Eclipse Simulation of Urban Mobility (Eclipse SUMO™) is a free and open traffic simulation toolsuite. SUMO allows modelling and analyzing intermodal traffic systems, including road vehicles, public...",
+      "phase": "Regular",
+      "url": "https://www.eclipse.dev/sumo",
+      "release": {
+        "tag": "1.23.1",
+        "date": "2025-05-08",
+        "url": "https://projects.eclipse.org/projects/automotive.sumo/releases/1.23.1"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 17
+    },
+    {
+      "key": "eclipse trustable software framework",
+      "name": "Eclipse Trustable Software Framework",
+      "label": "Trustable Software Framework",
+      "source": "eclipse",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "The focus of the Eclipse Trustable Software Framework project is practical approaches to understanding risks in software engineering. Describing and quantifying these risks requires a scalable...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/technology.tsf",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 18
+    },
+    {
+      "key": "uptane",
+      "name": "Uptane",
+      "label": "Uptane",
+      "source": "external",
+      "quadrant": "tooling",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Security framework for over-the-air software updates in vehicles, based on The Update Framework (TUF); hosted by the Linux Foundation / Joint Development Foundation.",
+      "phase": null,
+      "url": "https://uptane.org/",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 19
+    },
+    {
+      "key": "eclipse iceoryx",
+      "name": "Eclipse iceoryx™",
+      "label": "iceoryx",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "production-ready",
+      "computed_ring": "production-ready",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Regular",
+        "Newest release: v0.10.1 (2026-11-20)",
+        "Newest stable release (1.0 or later): v2.0.8 (2026-05-19)",
+        "Mature phase and a stable release within 18 months"
+      ],
+      "description": "Eclipse iceoryx™ provides an open-source zero-copy data plane for data-intensive and mission-critical systems. Its current generation, iceoryx2, provides efficient and deterministic zero-copy IPC...",
+      "phase": "Regular",
+      "url": "https://projects.eclipse.org/projects/technology.iceoryx",
+      "release": {
+        "tag": "v2.0.8",
+        "date": "2026-05-19",
+        "url": "https://github.com/eclipse-iceoryx/iceoryx/releases/tag/v2.0.8"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 20
+    },
+    {
+      "key": "eclipse ecal (enhanced communication abstraction layer)",
+      "name": "Eclipse eCAL (enhanced Communication Abstraction Layer)",
+      "label": "eCAL",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v1.0.1 (2026-07-28)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "Eclipse eCAL™ (enhanced Communication Abstraction Layer) provides a middleware that enables scalable, high performance interprocess communication on a single computer node or between different nodes...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.ecal",
+      "release": {
+        "tag": "v1.0.1",
+        "date": "2026-07-28",
+        "url": "https://github.com/eclipse-ecal/cherry-pick-to/releases/tag/v1.0.1"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 21
+    },
+    {
+      "key": "eclipse opensovd",
+      "name": "Eclipse OpenSOVD",
+      "label": "OpenSOVD",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v0.2.2 (2026-12-03)",
+        "Newest stable release (1.0 or later): v1.1.0 (2026-11-24)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "Eclipse OpenSOVD provides an open source implementation of the Service-Oriented Vehicle Diagnostics (SOVD) standard, as defined in ISO 17978. The project delivers a modular, standards-compliant...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.opensovd",
+      "release": {
+        "tag": "v1.1.0",
+        "date": "2026-11-24",
+        "url": "https://github.com/eclipse-opensovd/mdd-ui/releases/tag/v1.1.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 22
+    },
+    {
+      "key": "eclipse uprotocol",
+      "name": "Eclipse uProtocol",
+      "label": "uProtocol",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v0.9.1 (2026-08-13)",
+        "Newest stable release (1.0 or later): v3.0.0 (2025-10-24)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "Eclipse uProtocol provides a transport agnostic, layered communication protocol that is deployment, OS, and device (vehicle, cloud, mobile phone, charging station, etc...) agnostic, leveraging well...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.uprotocol",
+      "release": {
+        "tag": "v3.0.0",
+        "date": "2025-10-24",
+        "url": "https://github.com/eclipse-uprotocol/up-java/releases/tag/v3.0.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 23
+    },
+    {
+      "key": "eclipse zenoh",
+      "name": "Eclipse Zenoh",
+      "label": "Zenoh",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: 1.10.2 (2026-10-28)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "Eclipse Zenoh provides is a stack designed to (1) minimize network overhead, (2) support extremely constrained devices, (3) supports devices with low duty-cycle by allowing the negotiation of data...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/iot.zenoh",
+      "release": {
+        "tag": "1.10.2",
+        "date": "2026-10-28",
+        "url": "https://github.com/eclipse-zenoh/zenoh-flat-jni/releases/tag/1.10.2"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 24
+    },
+    {
+      "key": "eclipse canought",
+      "name": "Eclipse CANought",
+      "label": "CANought",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Eclipse CANought offers the automotive-specific capabilities to enhance the Eclipse Kanto project to offer a comprehensive solution focused on the automotive industry. Eclipse CANought provides...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/iot.kanto.canought",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 25
+    },
+    {
+      "key": "covesa vehicle information service specification (viss)",
+      "name": "COVESA Vehicle Information Service Specification (VISS)",
+      "label": "COVESA Vehicle Information Service Specification (VISS)",
+      "source": "external",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Transport-agnostic interface to read, write and subscribe to vehicle data described with VSS, in the vehicle or in the cloud. Version 3.x is developed by COVESA.",
+      "phase": null,
+      "url": "https://github.com/COVESA/vehicle-information-service-specification",
+      "release": null,
+      "related": [
+        "covesa vehicle signal specification (vss)",
+        "eclipse kuksa"
+      ],
+      "status": "unchanged",
+      "id": 26
+    },
+    {
+      "key": "covesa vehicle signal specification (vss)",
+      "name": "COVESA Vehicle Signal Specification (VSS)",
+      "label": "COVESA Vehicle Signal Specification (VSS)",
+      "source": "external",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Common taxonomy and syntax for describing vehicle signals, used by Eclipse Kuksa and other SDV projects.",
+      "phase": null,
+      "url": "https://covesa.github.io/vehicle_signal_specification/",
+      "release": null,
+      "related": [
+        "eclipse kuksa"
+      ],
+      "status": "unchanged",
+      "id": 27
+    },
+    {
+      "key": "covesa vsomeip",
+      "name": "COVESA vsomeip",
+      "label": "COVESA vsomeip",
+      "source": "external",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Open source implementation of the SOME/IP automotive middleware protocol, originally contributed by the BMW Group; the reference stack in Android's SDV documentation.",
+      "phase": null,
+      "url": "https://github.com/COVESA/vsomeip",
+      "release": null,
+      "related": [
+        "android automotive os"
+      ],
+      "status": "unchanged",
+      "id": 28
+    },
+    {
+      "key": "eclipse heimlig",
+      "name": "Eclipse Heimlig",
+      "label": "Heimlig",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Eclipse Heimlig is a Hardware Security Module (HSM) firmware for embedded platforms written in Rust. As an HSM, Eclipse Heimlig typically runs on dedicated hardware and provides cryptographic services...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.heimlig",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 29
+    },
+    {
+      "key": "eclipse kuksa",
+      "name": "Eclipse Kuksa",
+      "label": "Kuksa",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: 0.7.2 (2026-11-17)",
+        "Only pre-1.0 or pre-releases so far"
+      ],
+      "description": "Eclipse KUKSA provides the essential data orchestration layer for the modern Software Defined Vehicle (SDV) ecosystem. It acts as the \"connective tissue\" between a vehicle’s complex hardware sensors...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.kuksa",
+      "release": {
+        "tag": "0.7.2",
+        "date": "2026-11-17",
+        "url": "https://github.com/eclipse-kuksa/kuksa-databroker/releases/tag/0.7.2"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 30
+    },
+    {
+      "key": "eclipse p3com",
+      "name": "Eclipse p3com",
+      "label": "p3com",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Eclipse p3com enables arbitrary communication interfaces through a convenient and modern high level API while exploiting full HW capabilities. Eclipse \"p3com\" stands for: Pluggable Portable Publish...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.p3com",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 31
+    },
+    {
+      "key": "ros 2",
+      "name": "ROS 2",
+      "label": "ROS 2",
+      "source": "external",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Robot Operating System 2, a middleware and set of libraries for robotics and automated driving software.",
+      "phase": null,
+      "url": "https://docs.ros.org/",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 32
+    },
+    {
+      "key": "ros2_medkit",
+      "name": "ros2_medkit",
+      "label": "ros2_medkit",
+      "source": "external",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review. Brings SOVD-style diagnostics to ROS 2 systems.",
+      "reasons": [],
+      "description": "Diagnostics REST gateway for ROS 2 robots. It discovers the running ROS 2 nodes and exposes them, with their faults, in an entity model aligned with SOVD (ISO 17978). Early prototype; Apache-2.0.",
+      "phase": null,
+      "url": "https://github.com/selfpatch/ros2_medkit",
+      "release": null,
+      "related": [
+        "eclipse opensovd",
+        "ros 2"
+      ],
+      "status": "unchanged",
+      "id": 33
+    },
+    {
+      "key": "jaspar yoriito",
+      "name": "JASPAR Yoriito",
+      "label": "Yoriito (JASPAR)",
+      "source": "external",
+      "quadrant": "communication",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review. Japan's main open vehicle API effort.",
+      "reasons": [],
+      "description": "Open source standardized vehicle APIs (signal, access and platform abstraction layers) from JASPAR, the Japanese automotive software association (Toyota, Honda, Nissan and suppliers). Builds on COVESA VSS and VISS; first code released in April 2026; joint working group with COVESA.",
+      "phase": null,
+      "url": "https://yoriito.dev/",
+      "release": null,
+      "related": [
+        "covesa vehicle signal specification (vss)",
+        "covesa vehicle information service specification (viss)"
+      ],
+      "status": "unchanged",
+      "id": 34
+    },
+    {
+      "key": "eclipse chariott",
+      "name": "Eclipse Chariott",
+      "label": "Chariott",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "caution",
+      "computed_ring": "caution",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: 0.1.2 (2024-03-14)",
+        "No release for more than 24 months"
+      ],
+      "description": "The Eclipse Chariott project aims to simplify and enhance in-vehicle software developer productivity by providing a metadata-driven middleware/abstraction layer that allows modern application...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.chariott",
+      "release": {
+        "tag": "0.1.2",
+        "date": "2024-03-14",
+        "url": "https://github.com/eclipse-chariott/Agemo/releases/tag/0.1.2"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 35
+    },
+    {
+      "key": "eclipse ibeji",
+      "name": "Eclipse Ibeji",
+      "label": "Ibeji",
+      "source": "eclipse",
+      "quadrant": "communication",
+      "ring": "caution",
+      "computed_ring": "caution",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: 0.1.0 (2024-03-18)",
+        "No release for more than 24 months"
+      ],
+      "description": "The automotive and mobility ecosystem is facing major challenges in modernizing and streamlining in-vehicle software development as well as in software life cycle management. The Eclipse Ibeji project...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.ibeji",
+      "release": {
+        "tag": "0.1.0",
+        "date": "2024-03-18",
+        "url": "https://github.com/eclipse-ibeji/ibeji-example-applications/releases/tag/0.1.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 36
+    },
+    {
+      "key": "eclipse tractus-x",
+      "name": "Eclipse Tractus-X",
+      "label": "Tractus-X",
+      "source": "eclipse-other",
+      "quadrant": "platforms",
+      "ring": "production-ready",
+      "computed_ring": "production-ready",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Regular",
+        "Newest release: 26.12 (2026-12-02)",
+        "Mature phase and a stable release within 18 months",
+        "SDV relevance score 73/100 (Eclipse project outside the SDV working group)"
+      ],
+      "description": "Eclipse Tractus-X™ - Where we build dataspaces! Is a collaborative, open-source project aimed at driving the digital transformation of the various industries, including automotive, manufacturing...",
+      "phase": "Regular",
+      "url": "https://eclipse-tractusx.github.io/",
+      "release": {
+        "tag": "26.12",
+        "date": "2026-12-02",
+        "url": "https://projects.eclipse.org/projects/automotive.tractusx/releases/26.12"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 37
+    },
+    {
+      "key": "eclipse safe open vehicle core",
+      "name": "Eclipse Safe Open Vehicle Core",
+      "label": "Safe Open Vehicle Core",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v0.6.1 (2026-12-11)",
+        "Newest stable release (1.0 or later): v2.3.2 (2026-12-10)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "The Eclipse Safe Open Vehicle Core project aims to develop an open-source core stack for Software Defined Vehicles (SDVs), specifically targeting embedded high-performance Electronic Control Units...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.score",
+      "release": {
+        "tag": "v2.3.2",
+        "date": "2026-12-10",
+        "url": "https://github.com/eclipse-score/process_description/releases/tag/v2.3.2"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 38
+    },
+    {
+      "key": "eclipse automated driving open research (adore)",
+      "name": "Eclipse Automated Driving Open Research (ADORe)",
+      "label": "ADORe",
+      "source": "eclipse-other",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet",
+        "SDV relevance score 80/100 (Eclipse project outside the SDV working group)"
+      ],
+      "description": "Eclipse ADORe is a modular software library and toolkit for decision making, planning, control and simulation of automated vehicles. It is developed by The German Aerospace Center (DLR), Institute for...",
+      "phase": "Incubating",
+      "url": "https://eclipse-adore.github.io/",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 39
+    },
+    {
+      "key": "agl sodev",
+      "name": "AGL SoDeV",
+      "label": "AGL SoDeV",
+      "source": "external",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Automotive Grade Linux reference platform for software-defined vehicles, combining the AGL Unified Code Base with Xen, Zephyr, VirtIO, Linux containers, Yocto and ELISA. Initial release in May 2026.",
+      "phase": null,
+      "url": "https://www.automotivelinux.org/",
+      "release": null,
+      "related": [
+        "xen hypervisor",
+        "zephyr rtos",
+        "elisa (enabling linux in safety applications)"
+      ],
+      "status": "unchanged",
+      "id": 40
+    },
+    {
+      "key": "eclipse ambient light services",
+      "name": "Eclipse Ambient Light Services",
+      "label": "Ambient Light Services",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "The Eclipse Ambient Light Services showcase vizualizes possible new lighting concepts which are adaptive to different specific driving scenarios, like e.g. coming and leaving but also further options...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.ambientlight",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 41
+    },
+    {
+      "key": "android automotive os",
+      "name": "Android Automotive OS",
+      "label": "Android Automotive OS",
+      "source": "external",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Android platform for in-vehicle infotainment. Google is open-sourcing an SDV extension for non-safety vehicle software (AAOS SDV), developed with Renault Group and Qualcomm, including a SOME/IP integration.",
+      "phase": null,
+      "url": "https://source.android.com/docs/automotive",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 42
+    },
+    {
+      "key": "eclipse automotive api framework",
+      "name": "Eclipse Automotive API Framework",
+      "label": "Automotive API Framework",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v0.7.0 (2026-04-07)",
+        "Only pre-1.0 or pre-releases so far"
+      ],
+      "description": "Decoupling of the application logic from the basic software stack enables automotive suppliers (no matter if Tier-1 or in-house teams at an OEM) to contribute with building blocks to Software-defined...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.autoapiframework",
+      "release": {
+        "tag": "v0.7.0",
+        "date": "2026-04-07",
+        "url": "https://github.com/eclipse-autoapiframework/application-framework/releases/tag/v0.7.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 43
+    },
+    {
+      "key": "eclipse automotive integration for autosd",
+      "name": "Eclipse Automotive Integration for AutoSD",
+      "label": "Automotive Integration for AutoSD",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Eclipse Automotive Integration for AutoSD uses an AutoSD image, built and tailored for its community, to run and test both Eclipse SDV projects and blueprints. Eclipse Automotive Integration for...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.autosd",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 44
+    },
+    {
+      "key": "autoware",
+      "name": "Autoware",
+      "label": "Autoware",
+      "source": "external",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Open source autonomous driving software built on ROS 2, by the Autoware Foundation. Autoware 2.0 (November 2026) adds end-to-end AI models next to the rule-based modules; the Open AD Kit is a SOAFEE blueprint.",
+      "phase": null,
+      "url": "https://github.com/autowarefoundation/autoware",
+      "release": null,
+      "related": [
+        "ros 2",
+        "soafee",
+        "carla"
+      ],
+      "status": "unchanged",
+      "id": 45
+    },
+    {
+      "key": "flutter",
+      "name": "Flutter",
+      "label": "Flutter",
+      "source": "external",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review. Relevant for HMI development.",
+      "reasons": [],
+      "description": "Google's open source UI toolkit (Dart) for HMI and infotainment development. Used in production by Toyota (2026 RAV4, Lexus ES) on Automotive Grade Linux; a supported framework for IVI in AGL.",
+      "phase": null,
+      "url": "https://flutter.dev/",
+      "release": null,
+      "related": [
+        "agl sodev"
+      ],
+      "status": "unchanged",
+      "id": 46
+    },
+    {
+      "key": "eclipse leda",
+      "name": "Eclipse Leda",
+      "label": "Leda",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v0.0.4 (2025-08-19)",
+        "Only pre-1.0 or pre-releases so far"
+      ],
+      "description": "In the ambition to build a technology ecosystem for software-defined vehicle, one of the main challengs will be the combination of the diverse components into a coherent and useful whole: all the...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.leda",
+      "release": {
+        "tag": "v0.0.4",
+        "date": "2025-08-19",
+        "url": "https://github.com/eclipse-leda/leda-utils/releases/tag/v0.0.4"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 47
+    },
+    {
+      "key": "eclipse leda incubator",
+      "name": "Eclipse Leda Incubator",
+      "label": "Leda Incubator",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Eclipse Leda Incubator provides a place for experimental components from the software-defined vehicle ecosystem.",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.leda.ledaincubator",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 48
+    },
+    {
+      "key": "eclipse lmos",
+      "name": "Eclipse LMOS",
+      "label": "LMOS",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: 0.235.0 (2026-11-10)",
+        "Only pre-1.0 or pre-releases so far"
+      ],
+      "description": "The Eclipse LMOS project (Language Model Operating System) is essentially a platform for building and running AI systems that can handle complex tasks. Imagine it like an operating system for your...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/technology.lmos",
+      "release": {
+        "tag": "0.235.0",
+        "date": "2026-11-10",
+        "url": "https://github.com/eclipse-lmos/arc/releases/tag/0.235.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 49
+    },
+    {
+      "key": "eclipse openbsw",
+      "name": "Eclipse OpenBSW",
+      "label": "OpenBSW",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Releases without a date (tags only)"
+      ],
+      "description": "The project provides an embedded basic software (BSW) stack for microcontrollers written in C++ (language features up to C++14 are used). It provides libraries forlifecycle (startup/shutdown...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.openbsw",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 50
+    },
+    {
+      "key": "eclipse sdv blueprints",
+      "name": "Eclipse SDV Blueprints",
+      "label": "SDV Blueprints",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "The Eclipse SDV Blueprints project hosts different blueprints of how to apply technologies developed in the scope of the projects of the Eclipse SDV working group (sdv.eclipse.org). This makes it...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.sdv-blueprints",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 51
+    },
+    {
+      "key": "eclipse sdv landscape",
+      "name": "Eclipse SDV Landscape",
+      "label": "SDV Landscape",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v.0.1.0 (2026-07-10)",
+        "Only pre-1.0 or pre-releases so far"
+      ],
+      "description": "The Eclipse SDV Landscape project provides a comprehensive, visual, and continuously maintained overview of all Software-Defined Vehicle (SDV)–related projects hosted under the Eclipse Foundation. The...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.sdv-landscape",
+      "release": {
+        "tag": "v.0.1.0",
+        "date": "2026-07-10",
+        "url": "https://github.com/eclipse-sdv-landscape/sdv-landscape/releases/tag/v.0.1.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 52
+    },
+    {
+      "key": "eclipse sdv-lvl",
+      "name": "Eclipse SDV-LVL",
+      "label": "SDV-LVL",
+      "source": "eclipse",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet"
+      ],
+      "description": "Just as the SAE Levels of Autonomy helped to level-set discussion on autonomous driving, the Eclipse SDV-LVL defines a common terminology/taxonomy for capabilities of SDV. In the field of highly...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.sdv-lvl",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 53
+    },
+    {
+      "key": "soafee",
+      "name": "SOAFEE",
+      "label": "SOAFEE",
+      "source": "external",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Scalable Open Architecture for Embedded Edge, an industry initiative bringing cloud-native architecture to mixed-criticality automotive systems.",
+      "phase": null,
+      "url": "https://www.soafee.io/",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 54
+    },
+    {
+      "key": "traton one os",
+      "name": "TRATON ONE OS",
+      "label": "TRATON ONE OS",
+      "source": "external",
+      "quadrant": "platforms",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review. Presented at the Eclipse SDV Community Days in Munich (December 2026) as an example of an OEM platform built on shared and open components.",
+      "reasons": [],
+      "description": "Modular software-defined vehicle platform for TRATON's truck brands (Scania, MAN, International, Volkswagen Truck & Bus), developed with Applied Intuition; combines in-house work, Applied Intuition's Vehicle OS and third-party and open source components. Not open source itself.",
+      "phase": null,
+      "url": "https://www.appliedintuition.com/press-releases/traton-applied-announce-traton-one-os",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 55
+    },
+    {
+      "key": "eclipse ankaios",
+      "name": "Eclipse Ankaios",
+      "label": "Ankaios",
+      "source": "eclipse",
+      "quadrant": "runtime",
+      "ring": "production-ready",
+      "computed_ring": "production-ready",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Regular",
+        "Newest release: v1.1.0 (2026-10-28)",
+        "Mature phase and a stable release within 18 months"
+      ],
+      "description": "Eclipse Ankaios manages multiple nodes and virtual machines with a single unique API in order to start, stop, configure, and update containers and workloads. It provides a central place to manage...",
+      "phase": "Regular",
+      "url": "https://projects.eclipse.org/projects/automotive.ankaios",
+      "release": {
+        "tag": "v1.1.0",
+        "date": "2026-10-28",
+        "url": "https://github.com/eclipse-ankaios/ank-sdk-python/releases/tag/v1.1.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 56
+    },
+    {
+      "key": "eclipse bluechi",
+      "name": "Eclipse BlueChi™",
+      "label": "BlueChi",
+      "source": "eclipse",
+      "quadrant": "runtime",
+      "ring": "production-ready",
+      "computed_ring": "production-ready",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Regular",
+        "Newest release: v1.3.0 (2026-08-24)",
+        "Mature phase and a stable release within 18 months"
+      ],
+      "description": "Eclipse BlueChi™ is a deterministic multi-node service controller with a focus on highly regulated ecosystems. It is written in C and integrates seamless with systemd via its D-Bus API relaying D-Bus...",
+      "phase": "Regular",
+      "url": "https://projects.eclipse.org/projects/automotive.bluechi",
+      "release": {
+        "tag": "v1.3.0",
+        "date": "2026-08-24",
+        "url": "https://github.com/eclipse-bluechi/bluechi/releases/tag/v1.3.0"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 57
+    },
+    {
+      "key": "eclipse pullpiri",
+      "name": "Eclipse Pullpiri",
+      "label": "Pullpiri",
+      "source": "eclipse",
+      "quadrant": "runtime",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v0.8.0 (2026-09-14)",
+        "Newest stable release (1.0 or later): v26.09.14 (2026-09-14)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "Pullpiri is an open‑source orchestration platform optimized for in‑vehicle environments. Based on the K8S orchestration model, it has been redesigned for the unique constraints of automotive systems.",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.pullpiri",
+      "release": {
+        "tag": "v26.09.14",
+        "date": "2026-09-14",
+        "url": "https://github.com/eclipse-pullpiri/pullpiri-dashboard/releases/tag/v26.09.14"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 58
+    },
+    {
+      "key": "eclipse threadx",
+      "name": "Eclipse ThreadX",
+      "label": "ThreadX",
+      "source": "eclipse",
+      "quadrant": "runtime",
+      "ring": "pilot",
+      "computed_ring": "pilot",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: v6.5.2.202603b_rel (2026-11-01)",
+        "Stable release within 18 months, still incubating"
+      ],
+      "description": "Eclipse ThreadX® provides a vendor-neutral, open source, safety certified OS for real-time applications published under a permissive license. The Eclipse ThreadX suite encompasses: ThreadX - advanced...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/iot.threadx",
+      "release": {
+        "tag": "v6.5.2.202603b_rel",
+        "date": "2026-11-01",
+        "url": "https://github.com/eclipse-threadx/netxduo/releases/tag/v6.5.2.202603b_rel"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 59
+    },
+    {
+      "key": "elisa (enabling linux in safety applications)",
+      "name": "ELISA (Enabling Linux in Safety Applications)",
+      "label": "ELISA",
+      "source": "external",
+      "quadrant": "runtime",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Linux Foundation project defining tools and processes to use Linux in safety-critical systems; works with AGL on functional safety for SoDeV.",
+      "phase": null,
+      "url": "https://elisa.tech/",
+      "release": null,
+      "related": [
+        "agl sodev"
+      ],
+      "status": "unchanged",
+      "id": 60
+    },
+    {
+      "key": "eclipse symphony",
+      "name": "Eclipse Symphony",
+      "label": "Symphony",
+      "source": "eclipse",
+      "quadrant": "runtime",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "Newest release: 0.49.5 (2026-11-26)",
+        "Only pre-1.0 or pre-releases so far"
+      ],
+      "description": "Eclipse Symphony enables end-to-end orchestration experience and addresses it as a distinct concern. Its objective is to provide an easy-to-adopt, cost-effective, and consistent application...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/iot.symphony",
+      "release": {
+        "tag": "0.49.5",
+        "date": "2026-11-26",
+        "url": "https://github.com/eclipse-symphony/symphony/releases/tag/0.49.5"
+      },
+      "related": [],
+      "status": "unchanged",
+      "id": 61
+    },
+    {
+      "key": "eclipse timpani",
+      "name": "Eclipse Timpani",
+      "label": "Timpani",
+      "source": "eclipse-other",
+      "quadrant": "runtime",
+      "ring": "explore",
+      "computed_ring": "explore",
+      "overridden": false,
+      "rationale": "",
+      "reasons": [
+        "Eclipse project phase: Incubating",
+        "No releases yet",
+        "SDV relevance score 72/100 (Eclipse project outside the SDV working group)"
+      ],
+      "description": "Eclipse Timpani is a real-time scheduling framework designed for AI-Defined Vehicle (AiDV) applications. As a submodule of the Eclipse Pullpiri orchestrator, Timpani focuses on ensuring deterministic...",
+      "phase": "Incubating",
+      "url": "https://projects.eclipse.org/projects/automotive.timpani",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 62
+    },
+    {
+      "key": "xen hypervisor",
+      "name": "Xen hypervisor",
+      "label": "Xen hypervisor",
+      "source": "external",
+      "quadrant": "runtime",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Open source type 1 hypervisor hosted at the Linux Foundation, used for isolation and virtualization in SDV reference stacks such as AGL SoDeV.",
+      "phase": null,
+      "url": "https://xenproject.org/",
+      "release": null,
+      "related": [
+        "agl sodev",
+        "zephyr rtos"
+      ],
+      "status": "unchanged",
+      "id": 63
+    },
+    {
+      "key": "zephyr rtos",
+      "name": "Zephyr RTOS",
+      "label": "Zephyr RTOS",
+      "source": "external",
+      "quadrant": "runtime",
+      "ring": "explore",
+      "computed_ring": null,
+      "overridden": false,
+      "rationale": "Proposed for review.",
+      "reasons": [],
+      "description": "Open source real-time operating system for resource-constrained devices, hosted by the Linux Foundation.",
+      "phase": null,
+      "url": "https://zephyrproject.org/",
+      "release": null,
+      "related": [],
+      "status": "unchanged",
+      "id": 64
+    }
+  ],
+  "previous_edition": null
+}
