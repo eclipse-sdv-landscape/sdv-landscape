@@ -61,6 +61,7 @@ groups:
       - Service Fabric and Communication
       - Runtime and Orchestration
       - AI
+      - Taxonomy
       - Unmapped
 
 header:

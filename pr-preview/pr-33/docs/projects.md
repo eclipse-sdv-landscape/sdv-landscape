@@ -33,7 +33,7 @@
 [eclipse sdv developer console](https://projects.eclipse.org/projects/automotive.dco) | Incubating |  |  |  |  |  | 0 |  |
 [eclipse sdv hephaestus](https://projects.eclipse.org/projects/automotive.hephaestus) | Incubating |  |  |  |  |  | 0 |  |
 [eclipse sdv landscape](https://projects.eclipse.org/projects/automotive.sdv-landscape) | Incubating |  |  |  |  |  | 0 |  |
-[eclipse sdv-lvl ](https://projects.eclipse.org/projects/automotive.sdv-lvl) | Incubating |  |  |  |  |  | 0 |  |
+[eclipse sdv-lvl](https://projects.eclipse.org/projects/automotive.sdv-lvl) | Incubating |  |  |  |  |  | 0 |  |
 [eclipse symphony](https://projects.eclipse.org/projects/iot.symphony) | Incubating |  |  |  |  |  | 0 |  |
 [eclipse threadx](https://projects.eclipse.org/projects/iot.threadx) | Incubating |  |  |  |  |  | 0 |  |
 [eclipse trustable software framework](https://projects.eclipse.org/projects/technology.tsf) | Incubating |  |  |  |  |  | 0 |  |
