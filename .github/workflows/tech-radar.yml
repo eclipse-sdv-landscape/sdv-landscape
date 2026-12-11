@@ -1,0 +1,43 @@
+name: Tech radar
+
+# Generates the Eclipse SDV tech radar (build/radar/index.html, radar.json)
+# and stores it as the workflow artifact "sdv-tech-radar".
+# Deploy and PR Preview call this workflow and publish the radar under /radar/.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "radar.yml"
+      - "radar/**"
+      - "data.yml"
+      - "tools/generate_radar.py"
+      - ".github/workflows/tech-radar.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Generate tech radar
+        run: python tools/generate_radar.py --output build/radar
+
+      - name: Upload tech radar as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdv-tech-radar
+          path: build/radar
+          if-no-files-found: error

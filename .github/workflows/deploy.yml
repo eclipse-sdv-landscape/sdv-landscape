@@ -16,9 +16,15 @@ jobs:
     with:
       env_file: .env.stable
 
+  pptx:
+    uses: ./.github/workflows/landscape-pptx.yml
+
+  radar:
+    uses: ./.github/workflows/tech-radar.yml
+
   deploy:
     name: Deploy to GitHub Pages
-    needs: build
+    needs: [build, pptx, radar]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +46,18 @@ jobs:
 
       - name: SPA fallback for GitHub Pages
         run: cp build/index.html build/404.html
+
+      - name: Download landscape slide
+        uses: actions/download-artifact@v4
+        with:
+          name: sdv-landscape-pptx
+          path: build
+
+      - name: Download tech radar
+        uses: actions/download-artifact@v4
+        with:
+          name: sdv-tech-radar
+          path: build/radar
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
