@@ -158,3 +158,95 @@ options:
   --github-token TOKEN  GitHub personal access token
   -v, --verbose         Enable verbose progress output
 ```
+
+## Landscape slide (PowerPoint)
+
+The `tools/generate_pptx.py` script creates a one-slide PowerPoint overview of
+the landscape in the Eclipse SDV slide design: one block per category, one
+entry with a small logo per project. It only reads files from this repository:
+
+- [`static_categories.yml`](static_categories.yml): categories, subcategories and their order
+- [`data.yml`](data.yml): logo file and homepage link of each project
+- `logos/`: the logo files
+- [`tools/templates/sdv-template.pptx`](tools/templates/sdv-template.pptx): Eclipse SDV slide layout (logo, footer, fonts)
+
+The [Landscape slide](.github/workflows/landscape-pptx.yml) workflow runs it
+when one of these files changes. The slide is available as the
+`sdv-landscape-pptx` workflow artifact, and is attached to every release.
+
+> **Hint:** Run all commands from the repository root folder.
+
+### Generate the slide locally
+
+Requires Python 3.9 or newer.
+
+1. Install the dependencies (once):
+
+   ```shell
+   pip install -r tools/requirements-pptx.txt
+   ```
+
+2. Generate the slide:
+
+   ```shell
+   python ./tools/generate_pptx.py
+   ```
+
+   The slide is written to `build/sdv-landscape.pptx`. Use `--output` to write
+   it somewhere else:
+
+   ```shell
+   python ./tools/generate_pptx.py --output my-landscape.pptx
+   ```
+
+3. Open the file in PowerPoint, Keynote or LibreOffice, or upload it to Google
+   Drive and open it with Google Slides.
+
+To include the latest projects, regenerate `data.yml` first (see
+[Data Generation](#data-generation)).
+
+### Warnings
+
+The script prints a warning on the terminal and still writes the slide when:
+
+- a project is listed in `static_categories.yml` but not in `data.yml`: the project is left out;
+- a project is in `data.yml` but not in `static_categories.yml`: the project is shown in an **Other** block;
+- a logo file is missing or cannot be read: the project gets a coloured dot instead;
+- a category has no place in the slide grid: the category is added to the middle column.
+
+Pass `--strict` to exit with an error code when there are warnings, for
+example in CI.
+
+Generated text-only logos (`eclipse-*-text-logo.svg`) are shown as a coloured
+dot, since they only repeat the project name. Other SVG logos need the optional
+`cairosvg` package (`pip install cairosvg`); without it they are also shown as a
+dot.
+
+### Changing the layout
+
+The position of each category on the slide, the column widths, and the label
+and colour of each category header are set in the `LAYOUT` and
+`CATEGORY_STYLE` tables at the top of `tools/generate_pptx.py`. If the content
+does not fit, the script shrinks it (down to 55%) and prints the scale it used.
+
+### All options
+
+```
+usage: generate_pptx.py [-h] [--static STATIC] [--data DATA] [--logos LOGOS]
+                        [--template TEMPLATE] [--output OUTPUT]
+                        [--title TITLE] [--subtitle SUBTITLE]
+                        [--source SOURCE] [--strict]
+
+options:
+  --static STATIC       Categories file (default: static_categories.yml)
+  --data DATA           Project data (default: data.yml)
+  --logos LOGOS         Logo folder (default: logos)
+  --template TEMPLATE   Slide template (default: tools/templates/sdv-template.pptx);
+                        if the file does not exist, a plain slide is used
+  --output, -o OUTPUT   Output file (default: build/sdv-landscape.pptx)
+  --title TITLE         Slide title (default: "Eclipse SDV project landscape")
+  --subtitle SUBTITLE   Orange line under the title (default: "ALL PROJECTS ARE ECLIPSE PROJECTS")
+  --source SOURCE       Note at the bottom right; {date} is replaced with today's date
+                        (default: "Source: eclipse-sdv-landscape.github.io ({date})")
+  --strict              Exit with code 1 if there were warnings
+```

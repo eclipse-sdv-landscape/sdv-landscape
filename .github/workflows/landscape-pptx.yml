@@ -1,0 +1,63 @@
+name: Landscape slide
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "data.yml"
+      - "static_categories.yml"
+      - "logos/**"
+      - "tools/generate_pptx.py"
+      - "tools/templates/**"
+      - "tools/requirements-pptx.txt"
+      - ".github/workflows/landscape-pptx.yml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "data.yml"
+      - "static_categories.yml"
+      - "logos/**"
+      - "tools/generate_pptx.py"
+      - "tools/templates/**"
+      - "tools/requirements-pptx.txt"
+      - ".github/workflows/landscape-pptx.yml"
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  pptx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements-pptx.txt
+
+      - name: Install dependencies
+        run: pip install -r tools/requirements-pptx.txt
+
+      - name: Generate landscape slide
+        run: python tools/generate_pptx.py --output build/sdv-landscape.pptx
+
+      - name: Upload slide as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdv-landscape-pptx
+          path: build/sdv-landscape.pptx
+          if-no-files-found: error
+
+      - name: Attach slide to release
+        if: github.event_name == 'release'
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: build/sdv-landscape.pptx
+          asset_name: sdv-landscape-${{ github.event.release.tag_name }}.pptx
+          tag: ${{ github.event.release.tag_name }}
