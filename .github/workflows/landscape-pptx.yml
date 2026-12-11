@@ -1,18 +1,9 @@
 name: Landscape slide
 
 on:
+  workflow_call:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
-    paths:
-      - "data.yml"
-      - "static_categories.yml"
-      - "logos/**"
-      - "tools/generate_pptx.py"
-      - "tools/templates/**"
-      - "tools/requirements-pptx.txt"
-      - ".github/workflows/landscape-pptx.yml"
-  pull_request:
     branches: [ "main" ]
     paths:
       - "data.yml"

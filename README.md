@@ -170,9 +170,22 @@ entry with a small logo per project. It only reads files from this repository:
 - `logos/`: the logo files
 - [`tools/templates/sdv-template.pptx`](tools/templates/sdv-template.pptx): Eclipse SDV slide layout (logo, footer, fonts)
 
-The [Landscape slide](.github/workflows/landscape-pptx.yml) workflow runs it
-when one of these files changes. The slide is available as the
-`sdv-landscape-pptx` workflow artifact, and is attached to every release.
+The slide is generated automatically and published in these places:
+
+- **Website:** the [Deploy](.github/workflows/deploy.yml) workflow publishes it
+  to GitHub Pages next to the landscape, at
+  <https://eclipse-sdv-landscape.github.io/sdv-landscape/sdv-landscape.pptx>.
+- **PR previews:** the [PR Preview](.github/workflows/preview.yml) workflow
+  publishes it with each preview, at `<preview URL>/sdv-landscape.pptx`, and
+  links it in the preview comment on the pull request.
+- **Releases:** attached to every release as `sdv-landscape-<tag>.pptx`.
+- **Workflow artifact:** `sdv-landscape-pptx`, on pushes to `main` that change
+  the slide's inputs, and when the workflow is started manually.
+
+All of these use the same reusable workflow,
+[Landscape slide](.github/workflows/landscape-pptx.yml), which generates the
+slide and saves it as the `sdv-landscape-pptx` artifact. Deploy and PR Preview
+call it and copy that artifact into the site before publishing.
 
 > **Hint:** Run all commands from the repository root folder.
 
