@@ -81,6 +81,6 @@ categories:
           - Eclipse LMOS
   - name: Taxonomy
     subcategories:
-      - name: Design
+      - name: Taxonomy
         items:
           - Eclipse SDV-LVL 

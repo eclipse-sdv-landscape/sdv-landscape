@@ -86,6 +86,71 @@ Use a previously downloaded JSON file instead:
 python ./tools/generate_data_static.py --input projects.json --output data.yml
 ```
 
+### Complete run with releases
+
+The script looks up the GitHub repositories of every project and their latest
+release (or tag). Without a GitHub token, GitHub allows only 60 requests per
+hour, so the limit is reached after a few projects. The rest of `data.yml` is
+then written **without repositories and releases**, and the only sign is the
+warning `GitHub API rate limit reached` in the output.
+
+For a complete `data.yml`, always pass a GitHub token. A token without any
+scopes (or a fine-grained token with public repository read access) is enough,
+because only public repositories are read.
+
+With the [GitHub CLI](https://cli.github.com/) logged in (`gh auth login`),
+use its token directly:
+
+#### bash, Git Bash, macOS, Linux
+
+```shell
+GITHUB_TOKEN=$(gh auth token) python ./tools/generate_data_static.py --output data.yml -v
+```
+
+#### PowerShell
+
+```powershell
+$env:GITHUB_TOKEN = gh auth token; python ./tools/generate_data_static.py --output data.yml -v
+```
+
+Or pass a personal access token yourself:
+
+```shell
+python ./tools/generate_data_static.py --output data.yml --github-token <your-token> -v
+```
+
+A full run takes a few minutes. To check that releases were collected, make
+sure the output has no `rate limit` warning, and that `data.yml` contains
+`latest_release:` entries with a `tag_name`:
+
+```shell
+grep -c "tag_name:" data.yml
+```
+
+### Update data.yml with a GitHub Action
+
+Instead of running the script locally, start the
+[Update data.yml](.github/workflows/update-data.yml) workflow from the
+**Actions** tab (**Run workflow**). It runs the complete generation, including
+repositories and releases, commits `data.yml` and any new logos to a new branch
+`data-update/<date>-run<number>`, and opens a pull request against `main` (or
+the branch you choose). The pull request lists the number of projects and
+releases found and any unmapped projects.
+
+- If nothing changed, no pull request is created.
+- If the GitHub API rate limit is reached, the run fails instead of proposing
+  an incomplete `data.yml`. Run it again later.
+
+One-time repository setup:
+
+- **Settings → Actions → General → Workflow permissions**: enable
+  **Allow GitHub Actions to create and approve pull requests**.
+- Optional: add a repository secret `DATA_UPDATE_TOKEN` (a token with
+  *Contents* and *Pull requests* write access). Pull requests opened with the
+  default token do not start other workflows, so Build and PR Preview only run
+  on the pull request when this secret is set. Without it, close and reopen
+  the pull request to start them.
+
 ### Static category mapping
 
 Edit [`static_categories.yml`](static_categories.yml) to control how projects
