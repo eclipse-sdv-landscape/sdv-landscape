@@ -435,15 +435,43 @@ Every build also writes the radar in the format of Thoughtworks'
 and links.
 
 The public BYOR at radar.thoughtworks.com only accepts Thoughtworks' ring and
-quadrant names, so use a self-hosted BYOR with the SDV names:
+quadrant names, so use a self-hosted BYOR with the SDV names. The ring and
+quadrant settings are in [`radar/byor.env`](radar/byor.env). Generate the
+radar first (`python ./tools/generate_radar.py`), then start BYOR from the
+repository root, with the command for your shell:
+
+#### macOS, Linux
 
 ```shell
-docker run --rm -p 8080:80 \
-  -e RINGS='["Production-ready", "Pilot", "Explore", "Caution"]' \
-  -e QUADRANTS='["Tooling & DevOps", "Communication & Middleware", "Platforms & Applications", "Runtime & OS"]' \
+docker run --rm -p 8080:80 --env-file radar/byor.env \
   -v "$PWD/build/radar:/opt/build-your-own-radar/files" \
   wwwthoughtworks/build-your-own-radar:latest
 ```
+
+#### Git Bash (Windows)
+
+Git Bash rewrites paths in Docker arguments; `MSYS_NO_PATHCONV=1` and a
+Windows path (`pwd -W`) prevent that:
+
+```shell
+MSYS_NO_PATHCONV=1 docker run --rm -p 8080:80 --env-file radar/byor.env \
+  -v "$(pwd -W)/build/radar:/opt/build-your-own-radar/files" \
+  wwwthoughtworks/build-your-own-radar:latest
+```
+
+#### PowerShell (Windows)
+
+```powershell
+docker run --rm -p 8080:80 --env-file radar/byor.env `
+  -v "${PWD}\build\radar:/opt/build-your-own-radar/files" `
+  wwwthoughtworks/build-your-own-radar:latest
+```
+
+The settings are in an env file because Windows PowerShell 5.1 removes the
+double quotes from `-e 'RINGS=["..."]'` arguments, which breaks the JSON.
+
+BYOR builds itself when the container starts; wait until it serves pages
+(about a minute).
 
 Then open <http://localhost:8080> and enter
 `http://localhost:8080/files/byor.csv` (or the published `byor.csv` URL), or
