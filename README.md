@@ -424,6 +424,33 @@ projects that release only on GitHub look older than they are. Some projects
 publish neither (for example only tags); check their newest release in the
 report and use an override where the computed ring is wrong.
 
+### Export for Build Your Own Radar
+
+Every build also writes the radar in the format of Thoughtworks'
+[Build Your Own Radar](https://github.com/thoughtworks/build-your-own-radar)
+(BYOR): `byor.csv` and `byor.json`, published next to the radar
+(`…/sdv-landscape/radar/byor.csv`). Each row has `name`, `ring`, `quadrant`,
+`isNew`, `status` (New / Moved In / Moved Out / No Change) and an HTML
+`description` that contains the description, rationale, computed-ring reasons
+and links.
+
+The public BYOR at radar.thoughtworks.com only accepts Thoughtworks' ring and
+quadrant names, so use a self-hosted BYOR with the SDV names:
+
+```shell
+docker run --rm -p 8080:80 \
+  -e RINGS='["Production-ready", "Pilot", "Explore", "Caution"]' \
+  -e QUADRANTS='["Tooling & DevOps", "Communication & Middleware", "Platforms & Applications", "Runtime & OS"]' \
+  -v "$PWD/build/radar:/opt/build-your-own-radar/files" \
+  wwwthoughtworks/build-your-own-radar:latest
+```
+
+Then open <http://localhost:8080> and enter
+`http://localhost:8080/files/byor.csv` (or the published `byor.csv` URL), or
+open the radar directly with
+<http://localhost:8080/?documentId=http%3A%2F%2Flocalhost%3A8080%2Ffiles%2Fbyor.csv>.
+BYOR itself is licensed under the AGPL-3.0 and is not part of this repository.
+
 ### Generate the radar locally
 
 Requires Python 3.9 or newer and PyYAML (`pip install pyyaml`).
@@ -432,8 +459,8 @@ Requires Python 3.9 or newer and PyYAML (`pip install pyyaml`).
 python ./tools/generate_radar.py
 ```
 
-This writes `build/radar/index.html` (open it in a browser) and
-`build/radar/radar.json`. Options:
+This writes `build/radar/index.html` (open it in a browser),
+`build/radar/radar.json` and the BYOR export (`byor.csv`, `byor.json`). Options:
 
 ```
   --config FILE      Radar configuration (default: radar.yml)
